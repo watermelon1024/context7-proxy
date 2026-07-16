@@ -376,6 +376,11 @@ func (_u *UserUpdate) defaults() {
 
 // check runs all checks and user-defined validators on the builder.
 func (_u *UserUpdate) check() error {
+	if v, ok := _u.mutation.PasswordHash(); ok {
+		if err := user.PasswordHashValidator(v); err != nil {
+			return &ValidationError{Name: "password_hash", err: fmt.Errorf(`ent: validator failed for field "User.password_hash": %w`, err)}
+		}
+	}
 	if v, ok := _u.mutation.Role(); ok {
 		if err := user.RoleValidator(v); err != nil {
 			return &ValidationError{Name: "role", err: fmt.Errorf(`ent: validator failed for field "User.role": %w`, err)}
@@ -389,6 +394,11 @@ func (_u *UserUpdate) check() error {
 	if v, ok := _u.mutation.DisabledReason(); ok {
 		if err := user.DisabledReasonValidator(v); err != nil {
 			return &ValidationError{Name: "disabled_reason", err: fmt.Errorf(`ent: validator failed for field "User.disabled_reason": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.DisabledProviderConfigID(); ok {
+		if err := user.DisabledProviderConfigIDValidator(v); err != nil {
+			return &ValidationError{Name: "disabled_provider_config_id", err: fmt.Errorf(`ent: validator failed for field "User.disabled_provider_config_id": %w`, err)}
 		}
 	}
 	return nil
@@ -992,6 +1002,11 @@ func (_u *UserUpdateOne) defaults() {
 
 // check runs all checks and user-defined validators on the builder.
 func (_u *UserUpdateOne) check() error {
+	if v, ok := _u.mutation.PasswordHash(); ok {
+		if err := user.PasswordHashValidator(v); err != nil {
+			return &ValidationError{Name: "password_hash", err: fmt.Errorf(`ent: validator failed for field "User.password_hash": %w`, err)}
+		}
+	}
 	if v, ok := _u.mutation.Role(); ok {
 		if err := user.RoleValidator(v); err != nil {
 			return &ValidationError{Name: "role", err: fmt.Errorf(`ent: validator failed for field "User.role": %w`, err)}
@@ -1005,6 +1020,11 @@ func (_u *UserUpdateOne) check() error {
 	if v, ok := _u.mutation.DisabledReason(); ok {
 		if err := user.DisabledReasonValidator(v); err != nil {
 			return &ValidationError{Name: "disabled_reason", err: fmt.Errorf(`ent: validator failed for field "User.disabled_reason": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.DisabledProviderConfigID(); ok {
+		if err := user.DisabledProviderConfigIDValidator(v); err != nil {
+			return &ValidationError{Name: "disabled_provider_config_id", err: fmt.Errorf(`ent: validator failed for field "User.disabled_provider_config_id": %w`, err)}
 		}
 	}
 	return nil

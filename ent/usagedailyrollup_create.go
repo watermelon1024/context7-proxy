@@ -278,6 +278,21 @@ func (_c *UsageDailyRollupCreate) check() error {
 	if _, ok := _c.mutation.BucketDate(); !ok {
 		return &ValidationError{Name: "bucket_date", err: errors.New(`ent: missing required field "UsageDailyRollup.bucket_date"`)}
 	}
+	if v, ok := _c.mutation.UserID(); ok {
+		if err := usagedailyrollup.UserIDValidator(v); err != nil {
+			return &ValidationError{Name: "user_id", err: fmt.Errorf(`ent: validator failed for field "UsageDailyRollup.user_id": %w`, err)}
+		}
+	}
+	if v, ok := _c.mutation.APIKeyID(); ok {
+		if err := usagedailyrollup.APIKeyIDValidator(v); err != nil {
+			return &ValidationError{Name: "api_key_id", err: fmt.Errorf(`ent: validator failed for field "UsageDailyRollup.api_key_id": %w`, err)}
+		}
+	}
+	if v, ok := _c.mutation.UpstreamCredentialID(); ok {
+		if err := usagedailyrollup.UpstreamCredentialIDValidator(v); err != nil {
+			return &ValidationError{Name: "upstream_credential_id", err: fmt.Errorf(`ent: validator failed for field "UsageDailyRollup.upstream_credential_id": %w`, err)}
+		}
+	}
 	if _, ok := _c.mutation.Operation(); !ok {
 		return &ValidationError{Name: "operation", err: errors.New(`ent: missing required field "UsageDailyRollup.operation"`)}
 	}
@@ -415,7 +430,7 @@ func (_c *UsageDailyRollupCreate) createSpec() (*UsageDailyRollup, *sqlgraph.Cre
 		for _, k := range nodes {
 			edge.Target.Nodes = append(edge.Target.Nodes, k)
 		}
-		_node.UserID = &nodes[0]
+		_node.UserID = nodes[0]
 		_spec.Edges = append(_spec.Edges, edge)
 	}
 	if nodes := _c.mutation.APIKeyIDs(); len(nodes) > 0 {
@@ -432,7 +447,7 @@ func (_c *UsageDailyRollupCreate) createSpec() (*UsageDailyRollup, *sqlgraph.Cre
 		for _, k := range nodes {
 			edge.Target.Nodes = append(edge.Target.Nodes, k)
 		}
-		_node.APIKeyID = &nodes[0]
+		_node.APIKeyID = nodes[0]
 		_spec.Edges = append(_spec.Edges, edge)
 	}
 	if nodes := _c.mutation.UpstreamCredentialIDs(); len(nodes) > 0 {
@@ -449,7 +464,7 @@ func (_c *UsageDailyRollupCreate) createSpec() (*UsageDailyRollup, *sqlgraph.Cre
 		for _, k := range nodes {
 			edge.Target.Nodes = append(edge.Target.Nodes, k)
 		}
-		_node.UpstreamCredentialID = &nodes[0]
+		_node.UpstreamCredentialID = nodes[0]
 		_spec.Edges = append(_spec.Edges, edge)
 	}
 	return _node, _spec

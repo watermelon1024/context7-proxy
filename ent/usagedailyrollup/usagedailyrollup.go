@@ -107,6 +107,12 @@ var (
 	DefaultUpdatedAt func() time.Time
 	// UpdateDefaultUpdatedAt holds the default value on update for the "updated_at" field.
 	UpdateDefaultUpdatedAt func() time.Time
+	// UserIDValidator is a validator for the "user_id" field. It is called by the builders before save.
+	UserIDValidator func(int64) error
+	// APIKeyIDValidator is a validator for the "api_key_id" field. It is called by the builders before save.
+	APIKeyIDValidator func(int64) error
+	// UpstreamCredentialIDValidator is a validator for the "upstream_credential_id" field. It is called by the builders before save.
+	UpstreamCredentialIDValidator func(int64) error
 	// DefaultRequestCount holds the default value on creation for the "request_count" field.
 	DefaultRequestCount int64
 	// RequestCountValidator is a validator for the "request_count" field. It is called by the builders before save.

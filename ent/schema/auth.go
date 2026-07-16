@@ -21,11 +21,13 @@ func (User) Fields() []ent.Field {
 		field.Time("email_verified_at").Optional().Nillable(),
 		field.Time("email_verification_required_at").Optional().Nillable(),
 		field.String("display_name").Default(""),
-		field.String("password_hash").Optional().Nillable().Sensitive(),
+		field.String("password_hash").Optional().NotEmpty().Sensitive(), // the zero-value of string is "", and empty string is not allowed, so we don't need to use Nillable() here
 		field.Enum("role").Values("user", "admin").Default("user"),
 		field.Enum("status").Values("active", "disabled", "deleted").Default("active"),
-		field.Enum("disabled_reason").Values("admin", "provider_login_disabled").Optional().Nillable(),
-		field.Int64("disabled_provider_config_id").Optional().Nillable(), // for disabled_reason='provider_login_disabled'
+		field.Enum("disabled_reason").Values("admin", "provider_login_disabled").Optional(), // empty string is not allowed, so it is safe to treat empty string as NULL, we don't need to use Nillable() here
+		field.Int64("disabled_provider_config_id").Optional().Positive(),
+		// using when disabled_reason='provider_login_disabled',
+		// for DB NULL, Ent will use zero-value, which is 0, and we limit positive int for provider_config_id, so 0 is safe to use as NULL, we don't need to use Nillable() here
 		field.Time("deleted_at").Optional().Nillable(),
 	}
 }
@@ -51,7 +53,7 @@ func (AuthIdentity) Fields() []ent.Field {
 		field.Enum("provider").Values("github", "oidc"),
 		field.Int64("provider_config_id"),
 		field.String("provider_subject"),
-		field.String("email_at_login").Optional().Nillable(),
+		field.String("email_at_login").Optional().NotEmpty(),
 		field.JSON("metadata_json", map[string]any{}).Optional(),
 	}
 }
@@ -80,11 +82,11 @@ func (AuthProviderConfig) Fields() []ent.Field {
 		idField(),
 		field.Enum("provider").Values("local", "github", "oidc"),
 		field.String("name"),
-		field.String("issuer_url").Optional().Nillable(),
-		field.String("client_id").Optional().Nillable(),
-		field.Int("secret_format_version").Optional().Nillable(),
-		field.Bytes("client_secret_nonce").Optional().Nillable().Sensitive(),
-		field.Bytes("client_secret_ciphertext").Optional().Nillable().Sensitive(),
+		field.String("issuer_url").Optional().NotEmpty(),
+		field.String("client_id").Optional().NotEmpty(),
+		field.Int("secret_format_version").Optional().Positive(),
+		field.Bytes("client_secret_nonce").Optional().Sensitive(), // the zero-value of []byte is nil, so we don't need to use Nillable() here
+		field.Bytes("client_secret_ciphertext").Optional().Sensitive(),
 		field.JSON("scopes_json", []string{}).Optional(),
 		field.Bool("login_enabled").Default(false),
 		field.Bool("linking_enabled").Default(false),

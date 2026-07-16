@@ -33,6 +33,18 @@ func init() {
 	apikey.DefaultCreatedAt = apikeyDescCreatedAt.Default.(func() time.Time)
 	auditeventFields := schema.AuditEvent{}.Fields()
 	_ = auditeventFields
+	// auditeventDescActorUserID is the schema descriptor for actor_user_id field.
+	auditeventDescActorUserID := auditeventFields[1].Descriptor()
+	// auditevent.ActorUserIDValidator is a validator for the "actor_user_id" field. It is called by the builders before save.
+	auditevent.ActorUserIDValidator = auditeventDescActorUserID.Validators[0].(func(int64) error)
+	// auditeventDescIPAddress is the schema descriptor for ip_address field.
+	auditeventDescIPAddress := auditeventFields[6].Descriptor()
+	// auditevent.IPAddressValidator is a validator for the "ip_address" field. It is called by the builders before save.
+	auditevent.IPAddressValidator = auditeventDescIPAddress.Validators[0].(func(string) error)
+	// auditeventDescUserAgent is the schema descriptor for user_agent field.
+	auditeventDescUserAgent := auditeventFields[7].Descriptor()
+	// auditevent.UserAgentValidator is a validator for the "user_agent" field. It is called by the builders before save.
+	auditevent.UserAgentValidator = auditeventDescUserAgent.Validators[0].(func(string) error)
 	// auditeventDescCreatedAt is the schema descriptor for created_at field.
 	auditeventDescCreatedAt := auditeventFields[8].Descriptor()
 	// auditevent.DefaultCreatedAt holds the default value on creation for the created_at field.
@@ -52,6 +64,10 @@ func init() {
 	authidentity.DefaultUpdatedAt = authidentityDescUpdatedAt.Default.(func() time.Time)
 	// authidentity.UpdateDefaultUpdatedAt holds the default value on update for the updated_at field.
 	authidentity.UpdateDefaultUpdatedAt = authidentityDescUpdatedAt.UpdateDefault.(func() time.Time)
+	// authidentityDescEmailAtLogin is the schema descriptor for email_at_login field.
+	authidentityDescEmailAtLogin := authidentityFields[5].Descriptor()
+	// authidentity.EmailAtLoginValidator is a validator for the "email_at_login" field. It is called by the builders before save.
+	authidentity.EmailAtLoginValidator = authidentityDescEmailAtLogin.Validators[0].(func(string) error)
 	authproviderconfigMixin := schema.AuthProviderConfig{}.Mixin()
 	authproviderconfigMixinFields0 := authproviderconfigMixin[0].Fields()
 	_ = authproviderconfigMixinFields0
@@ -67,6 +83,18 @@ func init() {
 	authproviderconfig.DefaultUpdatedAt = authproviderconfigDescUpdatedAt.Default.(func() time.Time)
 	// authproviderconfig.UpdateDefaultUpdatedAt holds the default value on update for the updated_at field.
 	authproviderconfig.UpdateDefaultUpdatedAt = authproviderconfigDescUpdatedAt.UpdateDefault.(func() time.Time)
+	// authproviderconfigDescIssuerURL is the schema descriptor for issuer_url field.
+	authproviderconfigDescIssuerURL := authproviderconfigFields[3].Descriptor()
+	// authproviderconfig.IssuerURLValidator is a validator for the "issuer_url" field. It is called by the builders before save.
+	authproviderconfig.IssuerURLValidator = authproviderconfigDescIssuerURL.Validators[0].(func(string) error)
+	// authproviderconfigDescClientID is the schema descriptor for client_id field.
+	authproviderconfigDescClientID := authproviderconfigFields[4].Descriptor()
+	// authproviderconfig.ClientIDValidator is a validator for the "client_id" field. It is called by the builders before save.
+	authproviderconfig.ClientIDValidator = authproviderconfigDescClientID.Validators[0].(func(string) error)
+	// authproviderconfigDescSecretFormatVersion is the schema descriptor for secret_format_version field.
+	authproviderconfigDescSecretFormatVersion := authproviderconfigFields[5].Descriptor()
+	// authproviderconfig.SecretFormatVersionValidator is a validator for the "secret_format_version" field. It is called by the builders before save.
+	authproviderconfig.SecretFormatVersionValidator = authproviderconfigDescSecretFormatVersion.Validators[0].(func(int) error)
 	// authproviderconfigDescLoginEnabled is the schema descriptor for login_enabled field.
 	authproviderconfigDescLoginEnabled := authproviderconfigFields[9].Descriptor()
 	// authproviderconfig.DefaultLoginEnabled holds the default value on creation for the login_enabled field.
@@ -102,6 +130,22 @@ func init() {
 	encryptionmetadata.DefaultFormatVersion = encryptionmetadataDescFormatVersion.Default.(int)
 	oauthstateFields := schema.OAuthState{}.Fields()
 	_ = oauthstateFields
+	// oauthstateDescReturnPath is the schema descriptor for return_path field.
+	oauthstateDescReturnPath := oauthstateFields[6].Descriptor()
+	// oauthstate.ReturnPathValidator is a validator for the "return_path" field. It is called by the builders before save.
+	oauthstate.ReturnPathValidator = oauthstateDescReturnPath.Validators[0].(func(string) error)
+	// oauthstateDescCodeVerifier is the schema descriptor for code_verifier field.
+	oauthstateDescCodeVerifier := oauthstateFields[7].Descriptor()
+	// oauthstate.CodeVerifierValidator is a validator for the "code_verifier" field. It is called by the builders before save.
+	oauthstate.CodeVerifierValidator = oauthstateDescCodeVerifier.Validators[0].(func(string) error)
+	// oauthstateDescUserID is the schema descriptor for user_id field.
+	oauthstateDescUserID := oauthstateFields[10].Descriptor()
+	// oauthstate.UserIDValidator is a validator for the "user_id" field. It is called by the builders before save.
+	oauthstate.UserIDValidator = oauthstateDescUserID.Validators[0].(func(int64) error)
+	// oauthstateDescPanelSessionID is the schema descriptor for panel_session_id field.
+	oauthstateDescPanelSessionID := oauthstateFields[11].Descriptor()
+	// oauthstate.PanelSessionIDValidator is a validator for the "panel_session_id" field. It is called by the builders before save.
+	oauthstate.PanelSessionIDValidator = oauthstateDescPanelSessionID.Validators[0].(func(int64) error)
 	// oauthstateDescCreatedAt is the schema descriptor for created_at field.
 	oauthstateDescCreatedAt := oauthstateFields[14].Descriptor()
 	// oauthstate.DefaultCreatedAt holds the default value on creation for the created_at field.
@@ -198,6 +242,10 @@ func init() {
 	upstreamcredential.DefaultRateLimitStrikes = upstreamcredentialDescRateLimitStrikes.Default.(int)
 	// upstreamcredential.RateLimitStrikesValidator is a validator for the "rate_limit_strikes" field. It is called by the builders before save.
 	upstreamcredential.RateLimitStrikesValidator = upstreamcredentialDescRateLimitStrikes.Validators[0].(func(int) error)
+	// upstreamcredentialDescLastErrorMessage is the schema descriptor for last_error_message field.
+	upstreamcredentialDescLastErrorMessage := upstreamcredentialFields[14].Descriptor()
+	// upstreamcredential.LastErrorMessageValidator is a validator for the "last_error_message" field. It is called by the builders before save.
+	upstreamcredential.LastErrorMessageValidator = upstreamcredentialDescLastErrorMessage.Validators[0].(func(string) error)
 	usagedailyrollupMixin := schema.UsageDailyRollup{}.Mixin()
 	usagedailyrollupMixinFields0 := usagedailyrollupMixin[0].Fields()
 	_ = usagedailyrollupMixinFields0
@@ -213,6 +261,18 @@ func init() {
 	usagedailyrollup.DefaultUpdatedAt = usagedailyrollupDescUpdatedAt.Default.(func() time.Time)
 	// usagedailyrollup.UpdateDefaultUpdatedAt holds the default value on update for the updated_at field.
 	usagedailyrollup.UpdateDefaultUpdatedAt = usagedailyrollupDescUpdatedAt.UpdateDefault.(func() time.Time)
+	// usagedailyrollupDescUserID is the schema descriptor for user_id field.
+	usagedailyrollupDescUserID := usagedailyrollupFields[2].Descriptor()
+	// usagedailyrollup.UserIDValidator is a validator for the "user_id" field. It is called by the builders before save.
+	usagedailyrollup.UserIDValidator = usagedailyrollupDescUserID.Validators[0].(func(int64) error)
+	// usagedailyrollupDescAPIKeyID is the schema descriptor for api_key_id field.
+	usagedailyrollupDescAPIKeyID := usagedailyrollupFields[3].Descriptor()
+	// usagedailyrollup.APIKeyIDValidator is a validator for the "api_key_id" field. It is called by the builders before save.
+	usagedailyrollup.APIKeyIDValidator = usagedailyrollupDescAPIKeyID.Validators[0].(func(int64) error)
+	// usagedailyrollupDescUpstreamCredentialID is the schema descriptor for upstream_credential_id field.
+	usagedailyrollupDescUpstreamCredentialID := usagedailyrollupFields[4].Descriptor()
+	// usagedailyrollup.UpstreamCredentialIDValidator is a validator for the "upstream_credential_id" field. It is called by the builders before save.
+	usagedailyrollup.UpstreamCredentialIDValidator = usagedailyrollupDescUpstreamCredentialID.Validators[0].(func(int64) error)
 	// usagedailyrollupDescRequestCount is the schema descriptor for request_count field.
 	usagedailyrollupDescRequestCount := usagedailyrollupFields[7].Descriptor()
 	// usagedailyrollup.DefaultRequestCount holds the default value on creation for the request_count field.
@@ -245,6 +305,22 @@ func init() {
 	usagedailyrollup.LatencyMsSumValidator = usagedailyrollupDescLatencyMsSum.Validators[0].(func(int64) error)
 	usageeventFields := schema.UsageEvent{}.Fields()
 	_ = usageeventFields
+	// usageeventDescUserID is the schema descriptor for user_id field.
+	usageeventDescUserID := usageeventFields[2].Descriptor()
+	// usageevent.UserIDValidator is a validator for the "user_id" field. It is called by the builders before save.
+	usageevent.UserIDValidator = usageeventDescUserID.Validators[0].(func(int64) error)
+	// usageeventDescAPIKeyID is the schema descriptor for api_key_id field.
+	usageeventDescAPIKeyID := usageeventFields[3].Descriptor()
+	// usageevent.APIKeyIDValidator is a validator for the "api_key_id" field. It is called by the builders before save.
+	usageevent.APIKeyIDValidator = usageeventDescAPIKeyID.Validators[0].(func(int64) error)
+	// usageeventDescUpstreamCredentialID is the schema descriptor for upstream_credential_id field.
+	usageeventDescUpstreamCredentialID := usageeventFields[4].Descriptor()
+	// usageevent.UpstreamCredentialIDValidator is a validator for the "upstream_credential_id" field. It is called by the builders before save.
+	usageevent.UpstreamCredentialIDValidator = usageeventDescUpstreamCredentialID.Validators[0].(func(int64) error)
+	// usageeventDescLibraryID is the schema descriptor for library_id field.
+	usageeventDescLibraryID := usageeventFields[6].Descriptor()
+	// usageevent.LibraryIDValidator is a validator for the "library_id" field. It is called by the builders before save.
+	usageevent.LibraryIDValidator = usageeventDescLibraryID.Validators[0].(func(string) error)
 	// usageeventDescRequestBytes is the schema descriptor for request_bytes field.
 	usageeventDescRequestBytes := usageeventFields[7].Descriptor()
 	// usageevent.DefaultRequestBytes holds the default value on creation for the request_bytes field.
@@ -263,6 +339,10 @@ func init() {
 	usageevent.DefaultResponseBytes = usageeventDescResponseBytes.Default.(int64)
 	// usageevent.ResponseBytesValidator is a validator for the "response_bytes" field. It is called by the builders before save.
 	usageevent.ResponseBytesValidator = usageeventDescResponseBytes.Validators[0].(func(int64) error)
+	// usageeventDescErrorCode is the schema descriptor for error_code field.
+	usageeventDescErrorCode := usageeventFields[12].Descriptor()
+	// usageevent.ErrorCodeValidator is a validator for the "error_code" field. It is called by the builders before save.
+	usageevent.ErrorCodeValidator = usageeventDescErrorCode.Validators[0].(func(string) error)
 	// usageeventDescCreatedAt is the schema descriptor for created_at field.
 	usageeventDescCreatedAt := usageeventFields[13].Descriptor()
 	// usageevent.DefaultCreatedAt holds the default value on creation for the created_at field.
@@ -286,4 +366,12 @@ func init() {
 	userDescDisplayName := userFields[4].Descriptor()
 	// user.DefaultDisplayName holds the default value on creation for the display_name field.
 	user.DefaultDisplayName = userDescDisplayName.Default.(string)
+	// userDescPasswordHash is the schema descriptor for password_hash field.
+	userDescPasswordHash := userFields[5].Descriptor()
+	// user.PasswordHashValidator is a validator for the "password_hash" field. It is called by the builders before save.
+	user.PasswordHashValidator = userDescPasswordHash.Validators[0].(func(string) error)
+	// userDescDisabledProviderConfigID is the schema descriptor for disabled_provider_config_id field.
+	userDescDisabledProviderConfigID := userFields[9].Descriptor()
+	// user.DisabledProviderConfigIDValidator is a validator for the "disabled_provider_config_id" field. It is called by the builders before save.
+	user.DisabledProviderConfigIDValidator = userDescDisabledProviderConfigID.Validators[0].(func(int64) error)
 }

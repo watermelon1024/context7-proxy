@@ -23,15 +23,15 @@ type UsageEvent struct {
 	// RequestID holds the value of the "request_id" field.
 	RequestID string `json:"request_id,omitempty"`
 	// UserID holds the value of the "user_id" field.
-	UserID *int64 `json:"user_id,omitempty"`
+	UserID int64 `json:"user_id,omitempty"`
 	// APIKeyID holds the value of the "api_key_id" field.
-	APIKeyID *int64 `json:"api_key_id,omitempty"`
+	APIKeyID int64 `json:"api_key_id,omitempty"`
 	// UpstreamCredentialID holds the value of the "upstream_credential_id" field.
-	UpstreamCredentialID *int64 `json:"upstream_credential_id,omitempty"`
+	UpstreamCredentialID int64 `json:"upstream_credential_id,omitempty"`
 	// Operation holds the value of the "operation" field.
 	Operation usageevent.Operation `json:"operation,omitempty"`
 	// LibraryID holds the value of the "library_id" field.
-	LibraryID *string `json:"library_id,omitempty"`
+	LibraryID string `json:"library_id,omitempty"`
 	// RequestBytes holds the value of the "request_bytes" field.
 	RequestBytes int64 `json:"request_bytes,omitempty"`
 	// StatusCode holds the value of the "status_code" field.
@@ -43,7 +43,7 @@ type UsageEvent struct {
 	// ResponseBytes holds the value of the "response_bytes" field.
 	ResponseBytes int64 `json:"response_bytes,omitempty"`
 	// ErrorCode holds the value of the "error_code" field.
-	ErrorCode *string `json:"error_code,omitempty"`
+	ErrorCode string `json:"error_code,omitempty"`
 	// CreatedAt holds the value of the "created_at" field.
 	CreatedAt time.Time `json:"created_at,omitempty"`
 	// Edges holds the relations/edges for other nodes in the graph.
@@ -142,22 +142,19 @@ func (_m *UsageEvent) assignValues(columns []string, values []any) error {
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field user_id", values[i])
 			} else if value.Valid {
-				_m.UserID = new(int64)
-				*_m.UserID = value.Int64
+				_m.UserID = value.Int64
 			}
 		case usageevent.FieldAPIKeyID:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field api_key_id", values[i])
 			} else if value.Valid {
-				_m.APIKeyID = new(int64)
-				*_m.APIKeyID = value.Int64
+				_m.APIKeyID = value.Int64
 			}
 		case usageevent.FieldUpstreamCredentialID:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field upstream_credential_id", values[i])
 			} else if value.Valid {
-				_m.UpstreamCredentialID = new(int64)
-				*_m.UpstreamCredentialID = value.Int64
+				_m.UpstreamCredentialID = value.Int64
 			}
 		case usageevent.FieldOperation:
 			if value, ok := values[i].(*sql.NullString); !ok {
@@ -169,8 +166,7 @@ func (_m *UsageEvent) assignValues(columns []string, values []any) error {
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field library_id", values[i])
 			} else if value.Valid {
-				_m.LibraryID = new(string)
-				*_m.LibraryID = value.String
+				_m.LibraryID = value.String
 			}
 		case usageevent.FieldRequestBytes:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
@@ -206,8 +202,7 @@ func (_m *UsageEvent) assignValues(columns []string, values []any) error {
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field error_code", values[i])
 			} else if value.Valid {
-				_m.ErrorCode = new(string)
-				*_m.ErrorCode = value.String
+				_m.ErrorCode = value.String
 			}
 		case usageevent.FieldCreatedAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
@@ -269,28 +264,20 @@ func (_m *UsageEvent) String() string {
 	builder.WriteString("request_id=")
 	builder.WriteString(_m.RequestID)
 	builder.WriteString(", ")
-	if v := _m.UserID; v != nil {
-		builder.WriteString("user_id=")
-		builder.WriteString(fmt.Sprintf("%v", *v))
-	}
+	builder.WriteString("user_id=")
+	builder.WriteString(fmt.Sprintf("%v", _m.UserID))
 	builder.WriteString(", ")
-	if v := _m.APIKeyID; v != nil {
-		builder.WriteString("api_key_id=")
-		builder.WriteString(fmt.Sprintf("%v", *v))
-	}
+	builder.WriteString("api_key_id=")
+	builder.WriteString(fmt.Sprintf("%v", _m.APIKeyID))
 	builder.WriteString(", ")
-	if v := _m.UpstreamCredentialID; v != nil {
-		builder.WriteString("upstream_credential_id=")
-		builder.WriteString(fmt.Sprintf("%v", *v))
-	}
+	builder.WriteString("upstream_credential_id=")
+	builder.WriteString(fmt.Sprintf("%v", _m.UpstreamCredentialID))
 	builder.WriteString(", ")
 	builder.WriteString("operation=")
 	builder.WriteString(fmt.Sprintf("%v", _m.Operation))
 	builder.WriteString(", ")
-	if v := _m.LibraryID; v != nil {
-		builder.WriteString("library_id=")
-		builder.WriteString(*v)
-	}
+	builder.WriteString("library_id=")
+	builder.WriteString(_m.LibraryID)
 	builder.WriteString(", ")
 	builder.WriteString("request_bytes=")
 	builder.WriteString(fmt.Sprintf("%v", _m.RequestBytes))
@@ -307,10 +294,8 @@ func (_m *UsageEvent) String() string {
 	builder.WriteString("response_bytes=")
 	builder.WriteString(fmt.Sprintf("%v", _m.ResponseBytes))
 	builder.WriteString(", ")
-	if v := _m.ErrorCode; v != nil {
-		builder.WriteString("error_code=")
-		builder.WriteString(*v)
-	}
+	builder.WriteString("error_code=")
+	builder.WriteString(_m.ErrorCode)
 	builder.WriteString(", ")
 	builder.WriteString("created_at=")
 	builder.WriteString(_m.CreatedAt.Format(time.ANSIC))

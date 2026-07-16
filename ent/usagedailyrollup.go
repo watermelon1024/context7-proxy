@@ -27,11 +27,11 @@ type UsageDailyRollup struct {
 	// BucketDate holds the value of the "bucket_date" field.
 	BucketDate time.Time `json:"bucket_date,omitempty"`
 	// UserID holds the value of the "user_id" field.
-	UserID *int64 `json:"user_id,omitempty"`
+	UserID int64 `json:"user_id,omitempty"`
 	// APIKeyID holds the value of the "api_key_id" field.
-	APIKeyID *int64 `json:"api_key_id,omitempty"`
+	APIKeyID int64 `json:"api_key_id,omitempty"`
 	// UpstreamCredentialID holds the value of the "upstream_credential_id" field.
-	UpstreamCredentialID *int64 `json:"upstream_credential_id,omitempty"`
+	UpstreamCredentialID int64 `json:"upstream_credential_id,omitempty"`
 	// Operation holds the value of the "operation" field.
 	Operation usagedailyrollup.Operation `json:"operation,omitempty"`
 	// StatusCode holds the value of the "status_code" field.
@@ -152,22 +152,19 @@ func (_m *UsageDailyRollup) assignValues(columns []string, values []any) error {
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field user_id", values[i])
 			} else if value.Valid {
-				_m.UserID = new(int64)
-				*_m.UserID = value.Int64
+				_m.UserID = value.Int64
 			}
 		case usagedailyrollup.FieldAPIKeyID:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field api_key_id", values[i])
 			} else if value.Valid {
-				_m.APIKeyID = new(int64)
-				*_m.APIKeyID = value.Int64
+				_m.APIKeyID = value.Int64
 			}
 		case usagedailyrollup.FieldUpstreamCredentialID:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field upstream_credential_id", values[i])
 			} else if value.Valid {
-				_m.UpstreamCredentialID = new(int64)
-				*_m.UpstreamCredentialID = value.Int64
+				_m.UpstreamCredentialID = value.Int64
 			}
 		case usagedailyrollup.FieldOperation:
 			if value, ok := values[i].(*sql.NullString); !ok {
@@ -271,20 +268,14 @@ func (_m *UsageDailyRollup) String() string {
 	builder.WriteString("bucket_date=")
 	builder.WriteString(_m.BucketDate.Format(time.ANSIC))
 	builder.WriteString(", ")
-	if v := _m.UserID; v != nil {
-		builder.WriteString("user_id=")
-		builder.WriteString(fmt.Sprintf("%v", *v))
-	}
+	builder.WriteString("user_id=")
+	builder.WriteString(fmt.Sprintf("%v", _m.UserID))
 	builder.WriteString(", ")
-	if v := _m.APIKeyID; v != nil {
-		builder.WriteString("api_key_id=")
-		builder.WriteString(fmt.Sprintf("%v", *v))
-	}
+	builder.WriteString("api_key_id=")
+	builder.WriteString(fmt.Sprintf("%v", _m.APIKeyID))
 	builder.WriteString(", ")
-	if v := _m.UpstreamCredentialID; v != nil {
-		builder.WriteString("upstream_credential_id=")
-		builder.WriteString(fmt.Sprintf("%v", *v))
-	}
+	builder.WriteString("upstream_credential_id=")
+	builder.WriteString(fmt.Sprintf("%v", _m.UpstreamCredentialID))
 	builder.WriteString(", ")
 	builder.WriteString("operation=")
 	builder.WriteString(fmt.Sprintf("%v", _m.Operation))

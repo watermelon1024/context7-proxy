@@ -327,6 +327,21 @@ func (_u *UsageDailyRollupUpdate) defaults() {
 
 // check runs all checks and user-defined validators on the builder.
 func (_u *UsageDailyRollupUpdate) check() error {
+	if v, ok := _u.mutation.UserID(); ok {
+		if err := usagedailyrollup.UserIDValidator(v); err != nil {
+			return &ValidationError{Name: "user_id", err: fmt.Errorf(`ent: validator failed for field "UsageDailyRollup.user_id": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.APIKeyID(); ok {
+		if err := usagedailyrollup.APIKeyIDValidator(v); err != nil {
+			return &ValidationError{Name: "api_key_id", err: fmt.Errorf(`ent: validator failed for field "UsageDailyRollup.api_key_id": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.UpstreamCredentialID(); ok {
+		if err := usagedailyrollup.UpstreamCredentialIDValidator(v); err != nil {
+			return &ValidationError{Name: "upstream_credential_id", err: fmt.Errorf(`ent: validator failed for field "UsageDailyRollup.upstream_credential_id": %w`, err)}
+		}
+	}
 	if v, ok := _u.mutation.Operation(); ok {
 		if err := usagedailyrollup.OperationValidator(v); err != nil {
 			return &ValidationError{Name: "operation", err: fmt.Errorf(`ent: validator failed for field "UsageDailyRollup.operation": %w`, err)}
@@ -833,6 +848,21 @@ func (_u *UsageDailyRollupUpdateOne) defaults() {
 
 // check runs all checks and user-defined validators on the builder.
 func (_u *UsageDailyRollupUpdateOne) check() error {
+	if v, ok := _u.mutation.UserID(); ok {
+		if err := usagedailyrollup.UserIDValidator(v); err != nil {
+			return &ValidationError{Name: "user_id", err: fmt.Errorf(`ent: validator failed for field "UsageDailyRollup.user_id": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.APIKeyID(); ok {
+		if err := usagedailyrollup.APIKeyIDValidator(v); err != nil {
+			return &ValidationError{Name: "api_key_id", err: fmt.Errorf(`ent: validator failed for field "UsageDailyRollup.api_key_id": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.UpstreamCredentialID(); ok {
+		if err := usagedailyrollup.UpstreamCredentialIDValidator(v); err != nil {
+			return &ValidationError{Name: "upstream_credential_id", err: fmt.Errorf(`ent: validator failed for field "UsageDailyRollup.upstream_credential_id": %w`, err)}
+		}
+	}
 	if v, ok := _u.mutation.Operation(); ok {
 		if err := usagedailyrollup.OperationValidator(v); err != nil {
 			return &ValidationError{Name: "operation", err: fmt.Errorf(`ent: validator failed for field "UsageDailyRollup.operation": %w`, err)}

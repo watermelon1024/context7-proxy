@@ -322,6 +322,21 @@ func (_u *AuthProviderConfigUpdate) check() error {
 			return &ValidationError{Name: "provider", err: fmt.Errorf(`ent: validator failed for field "AuthProviderConfig.provider": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.IssuerURL(); ok {
+		if err := authproviderconfig.IssuerURLValidator(v); err != nil {
+			return &ValidationError{Name: "issuer_url", err: fmt.Errorf(`ent: validator failed for field "AuthProviderConfig.issuer_url": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.ClientID(); ok {
+		if err := authproviderconfig.ClientIDValidator(v); err != nil {
+			return &ValidationError{Name: "client_id", err: fmt.Errorf(`ent: validator failed for field "AuthProviderConfig.client_id": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.SecretFormatVersion(); ok {
+		if err := authproviderconfig.SecretFormatVersionValidator(v); err != nil {
+			return &ValidationError{Name: "secret_format_version", err: fmt.Errorf(`ent: validator failed for field "AuthProviderConfig.secret_format_version": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -808,6 +823,21 @@ func (_u *AuthProviderConfigUpdateOne) check() error {
 	if v, ok := _u.mutation.Provider(); ok {
 		if err := authproviderconfig.ProviderValidator(v); err != nil {
 			return &ValidationError{Name: "provider", err: fmt.Errorf(`ent: validator failed for field "AuthProviderConfig.provider": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.IssuerURL(); ok {
+		if err := authproviderconfig.IssuerURLValidator(v); err != nil {
+			return &ValidationError{Name: "issuer_url", err: fmt.Errorf(`ent: validator failed for field "AuthProviderConfig.issuer_url": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.ClientID(); ok {
+		if err := authproviderconfig.ClientIDValidator(v); err != nil {
+			return &ValidationError{Name: "client_id", err: fmt.Errorf(`ent: validator failed for field "AuthProviderConfig.client_id": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.SecretFormatVersion(); ok {
+		if err := authproviderconfig.SecretFormatVersionValidator(v); err != nil {
+			return &ValidationError{Name: "secret_format_version", err: fmt.Errorf(`ent: validator failed for field "AuthProviderConfig.secret_format_version": %w`, err)}
 		}
 	}
 	return nil

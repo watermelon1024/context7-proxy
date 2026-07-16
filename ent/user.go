@@ -31,15 +31,15 @@ type User struct {
 	// DisplayName holds the value of the "display_name" field.
 	DisplayName string `json:"display_name,omitempty"`
 	// PasswordHash holds the value of the "password_hash" field.
-	PasswordHash *string `json:"-"`
+	PasswordHash string `json:"-"`
 	// Role holds the value of the "role" field.
 	Role user.Role `json:"role,omitempty"`
 	// Status holds the value of the "status" field.
 	Status user.Status `json:"status,omitempty"`
 	// DisabledReason holds the value of the "disabled_reason" field.
-	DisabledReason *user.DisabledReason `json:"disabled_reason,omitempty"`
+	DisabledReason user.DisabledReason `json:"disabled_reason,omitempty"`
 	// DisabledProviderConfigID holds the value of the "disabled_provider_config_id" field.
-	DisabledProviderConfigID *int64 `json:"disabled_provider_config_id,omitempty"`
+	DisabledProviderConfigID int64 `json:"disabled_provider_config_id,omitempty"`
 	// DeletedAt holds the value of the "deleted_at" field.
 	DeletedAt *time.Time `json:"deleted_at,omitempty"`
 	// Edges holds the relations/edges for other nodes in the graph.
@@ -175,8 +175,7 @@ func (_m *User) assignValues(columns []string, values []any) error {
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field password_hash", values[i])
 			} else if value.Valid {
-				_m.PasswordHash = new(string)
-				*_m.PasswordHash = value.String
+				_m.PasswordHash = value.String
 			}
 		case user.FieldRole:
 			if value, ok := values[i].(*sql.NullString); !ok {
@@ -194,15 +193,13 @@ func (_m *User) assignValues(columns []string, values []any) error {
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field disabled_reason", values[i])
 			} else if value.Valid {
-				_m.DisabledReason = new(user.DisabledReason)
-				*_m.DisabledReason = user.DisabledReason(value.String)
+				_m.DisabledReason = user.DisabledReason(value.String)
 			}
 		case user.FieldDisabledProviderConfigID:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field disabled_provider_config_id", values[i])
 			} else if value.Valid {
-				_m.DisabledProviderConfigID = new(int64)
-				*_m.DisabledProviderConfigID = value.Int64
+				_m.DisabledProviderConfigID = value.Int64
 			}
 		case user.FieldDeletedAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
@@ -297,15 +294,11 @@ func (_m *User) String() string {
 	builder.WriteString("status=")
 	builder.WriteString(fmt.Sprintf("%v", _m.Status))
 	builder.WriteString(", ")
-	if v := _m.DisabledReason; v != nil {
-		builder.WriteString("disabled_reason=")
-		builder.WriteString(fmt.Sprintf("%v", *v))
-	}
+	builder.WriteString("disabled_reason=")
+	builder.WriteString(fmt.Sprintf("%v", _m.DisabledReason))
 	builder.WriteString(", ")
-	if v := _m.DisabledProviderConfigID; v != nil {
-		builder.WriteString("disabled_provider_config_id=")
-		builder.WriteString(fmt.Sprintf("%v", *v))
-	}
+	builder.WriteString("disabled_provider_config_id=")
+	builder.WriteString(fmt.Sprintf("%v", _m.DisabledProviderConfigID))
 	builder.WriteString(", ")
 	if v := _m.DeletedAt; v != nil {
 		builder.WriteString("deleted_at=")

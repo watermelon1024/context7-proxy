@@ -20,7 +20,7 @@ type AuditEvent struct {
 	// ID of the ent.
 	ID int64 `json:"id,omitempty"`
 	// ActorUserID holds the value of the "actor_user_id" field.
-	ActorUserID *int64 `json:"actor_user_id,omitempty"`
+	ActorUserID int64 `json:"actor_user_id,omitempty"`
 	// TargetType holds the value of the "target_type" field.
 	TargetType string `json:"target_type,omitempty"`
 	// TargetID holds the value of the "target_id" field.
@@ -30,9 +30,9 @@ type AuditEvent struct {
 	// ChangesJSON holds the value of the "changes_json" field.
 	ChangesJSON map[string]interface{} `json:"changes_json,omitempty"`
 	// IPAddress holds the value of the "ip_address" field.
-	IPAddress *string `json:"ip_address,omitempty"`
+	IPAddress string `json:"ip_address,omitempty"`
 	// UserAgent holds the value of the "user_agent" field.
-	UserAgent *string `json:"user_agent,omitempty"`
+	UserAgent string `json:"user_agent,omitempty"`
 	// CreatedAt holds the value of the "created_at" field.
 	CreatedAt time.Time `json:"created_at,omitempty"`
 	// Edges holds the relations/edges for other nodes in the graph.
@@ -99,8 +99,7 @@ func (_m *AuditEvent) assignValues(columns []string, values []any) error {
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field actor_user_id", values[i])
 			} else if value.Valid {
-				_m.ActorUserID = new(int64)
-				*_m.ActorUserID = value.Int64
+				_m.ActorUserID = value.Int64
 			}
 		case auditevent.FieldTargetType:
 			if value, ok := values[i].(*sql.NullString); !ok {
@@ -132,15 +131,13 @@ func (_m *AuditEvent) assignValues(columns []string, values []any) error {
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field ip_address", values[i])
 			} else if value.Valid {
-				_m.IPAddress = new(string)
-				*_m.IPAddress = value.String
+				_m.IPAddress = value.String
 			}
 		case auditevent.FieldUserAgent:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field user_agent", values[i])
 			} else if value.Valid {
-				_m.UserAgent = new(string)
-				*_m.UserAgent = value.String
+				_m.UserAgent = value.String
 			}
 		case auditevent.FieldCreatedAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
@@ -189,10 +186,8 @@ func (_m *AuditEvent) String() string {
 	var builder strings.Builder
 	builder.WriteString("AuditEvent(")
 	builder.WriteString(fmt.Sprintf("id=%v, ", _m.ID))
-	if v := _m.ActorUserID; v != nil {
-		builder.WriteString("actor_user_id=")
-		builder.WriteString(fmt.Sprintf("%v", *v))
-	}
+	builder.WriteString("actor_user_id=")
+	builder.WriteString(fmt.Sprintf("%v", _m.ActorUserID))
 	builder.WriteString(", ")
 	builder.WriteString("target_type=")
 	builder.WriteString(_m.TargetType)
@@ -206,15 +201,11 @@ func (_m *AuditEvent) String() string {
 	builder.WriteString("changes_json=")
 	builder.WriteString(fmt.Sprintf("%v", _m.ChangesJSON))
 	builder.WriteString(", ")
-	if v := _m.IPAddress; v != nil {
-		builder.WriteString("ip_address=")
-		builder.WriteString(*v)
-	}
+	builder.WriteString("ip_address=")
+	builder.WriteString(_m.IPAddress)
 	builder.WriteString(", ")
-	if v := _m.UserAgent; v != nil {
-		builder.WriteString("user_agent=")
-		builder.WriteString(*v)
-	}
+	builder.WriteString("user_agent=")
+	builder.WriteString(_m.UserAgent)
 	builder.WriteString(", ")
 	builder.WriteString("created_at=")
 	builder.WriteString(_m.CreatedAt.Format(time.ANSIC))

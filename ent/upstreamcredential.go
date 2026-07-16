@@ -30,9 +30,9 @@ type UpstreamCredential struct {
 	// SecretFormatVersion holds the value of the "secret_format_version" field.
 	SecretFormatVersion int `json:"secret_format_version,omitempty"`
 	// SecretNonce holds the value of the "secret_nonce" field.
-	SecretNonce *[]byte `json:"-"`
+	SecretNonce []byte `json:"-"`
 	// SecretCiphertext holds the value of the "secret_ciphertext" field.
-	SecretCiphertext *[]byte `json:"-"`
+	SecretCiphertext []byte `json:"-"`
 	// Status holds the value of the "status" field.
 	Status upstreamcredential.Status `json:"status,omitempty"`
 	// Priority holds the value of the "priority" field.
@@ -48,7 +48,7 @@ type UpstreamCredential struct {
 	// LastErrorAt holds the value of the "last_error_at" field.
 	LastErrorAt *time.Time `json:"last_error_at,omitempty"`
 	// LastErrorMessage holds the value of the "last_error_message" field.
-	LastErrorMessage *string `json:"last_error_message,omitempty"`
+	LastErrorMessage string `json:"last_error_message,omitempty"`
 	selectValues     sql.SelectValues
 }
 
@@ -126,13 +126,13 @@ func (_m *UpstreamCredential) assignValues(columns []string, values []any) error
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field secret_nonce", values[i])
 			} else if value != nil {
-				_m.SecretNonce = value
+				_m.SecretNonce = *value
 			}
 		case upstreamcredential.FieldSecretCiphertext:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field secret_ciphertext", values[i])
 			} else if value != nil {
-				_m.SecretCiphertext = value
+				_m.SecretCiphertext = *value
 			}
 		case upstreamcredential.FieldStatus:
 			if value, ok := values[i].(*sql.NullString); !ok {
@@ -182,8 +182,7 @@ func (_m *UpstreamCredential) assignValues(columns []string, values []any) error
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field last_error_message", values[i])
 			} else if value.Valid {
-				_m.LastErrorMessage = new(string)
-				*_m.LastErrorMessage = value.String
+				_m.LastErrorMessage = value.String
 			}
 		default:
 			_m.selectValues.Set(columns[i], values[i])
@@ -268,10 +267,8 @@ func (_m *UpstreamCredential) String() string {
 		builder.WriteString(v.Format(time.ANSIC))
 	}
 	builder.WriteString(", ")
-	if v := _m.LastErrorMessage; v != nil {
-		builder.WriteString("last_error_message=")
-		builder.WriteString(*v)
-	}
+	builder.WriteString("last_error_message=")
+	builder.WriteString(_m.LastErrorMessage)
 	builder.WriteByte(')')
 	return builder.String()
 }

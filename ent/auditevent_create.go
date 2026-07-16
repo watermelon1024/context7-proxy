@@ -169,6 +169,11 @@ func (_c *AuditEventCreate) defaults() {
 
 // check runs all checks and user-defined validators on the builder.
 func (_c *AuditEventCreate) check() error {
+	if v, ok := _c.mutation.ActorUserID(); ok {
+		if err := auditevent.ActorUserIDValidator(v); err != nil {
+			return &ValidationError{Name: "actor_user_id", err: fmt.Errorf(`ent: validator failed for field "AuditEvent.actor_user_id": %w`, err)}
+		}
+	}
 	if _, ok := _c.mutation.TargetType(); !ok {
 		return &ValidationError{Name: "target_type", err: errors.New(`ent: missing required field "AuditEvent.target_type"`)}
 	}
@@ -177,6 +182,16 @@ func (_c *AuditEventCreate) check() error {
 	}
 	if _, ok := _c.mutation.Action(); !ok {
 		return &ValidationError{Name: "action", err: errors.New(`ent: missing required field "AuditEvent.action"`)}
+	}
+	if v, ok := _c.mutation.IPAddress(); ok {
+		if err := auditevent.IPAddressValidator(v); err != nil {
+			return &ValidationError{Name: "ip_address", err: fmt.Errorf(`ent: validator failed for field "AuditEvent.ip_address": %w`, err)}
+		}
+	}
+	if v, ok := _c.mutation.UserAgent(); ok {
+		if err := auditevent.UserAgentValidator(v); err != nil {
+			return &ValidationError{Name: "user_agent", err: fmt.Errorf(`ent: validator failed for field "AuditEvent.user_agent": %w`, err)}
+		}
 	}
 	if _, ok := _c.mutation.CreatedAt(); !ok {
 		return &ValidationError{Name: "created_at", err: errors.New(`ent: missing required field "AuditEvent.created_at"`)}
@@ -231,11 +246,11 @@ func (_c *AuditEventCreate) createSpec() (*AuditEvent, *sqlgraph.CreateSpec) {
 	}
 	if value, ok := _c.mutation.IPAddress(); ok {
 		_spec.SetField(auditevent.FieldIPAddress, field.TypeString, value)
-		_node.IPAddress = &value
+		_node.IPAddress = value
 	}
 	if value, ok := _c.mutation.UserAgent(); ok {
 		_spec.SetField(auditevent.FieldUserAgent, field.TypeString, value)
-		_node.UserAgent = &value
+		_node.UserAgent = value
 	}
 	if value, ok := _c.mutation.CreatedAt(); ok {
 		_spec.SetField(auditevent.FieldCreatedAt, field.TypeTime, value)
@@ -255,7 +270,7 @@ func (_c *AuditEventCreate) createSpec() (*AuditEvent, *sqlgraph.CreateSpec) {
 		for _, k := range nodes {
 			edge.Target.Nodes = append(edge.Target.Nodes, k)
 		}
-		_node.ActorUserID = &nodes[0]
+		_node.ActorUserID = nodes[0]
 		_spec.Edges = append(_spec.Edges, edge)
 	}
 	return _node, _spec

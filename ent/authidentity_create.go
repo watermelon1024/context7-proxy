@@ -180,6 +180,11 @@ func (_c *AuthIdentityCreate) check() error {
 	if _, ok := _c.mutation.ProviderSubject(); !ok {
 		return &ValidationError{Name: "provider_subject", err: errors.New(`ent: missing required field "AuthIdentity.provider_subject"`)}
 	}
+	if v, ok := _c.mutation.EmailAtLogin(); ok {
+		if err := authidentity.EmailAtLoginValidator(v); err != nil {
+			return &ValidationError{Name: "email_at_login", err: fmt.Errorf(`ent: validator failed for field "AuthIdentity.email_at_login": %w`, err)}
+		}
+	}
 	if len(_c.mutation.UserIDs()) == 0 {
 		return &ValidationError{Name: "user", err: errors.New(`ent: missing required edge "AuthIdentity.user"`)}
 	}
@@ -236,7 +241,7 @@ func (_c *AuthIdentityCreate) createSpec() (*AuthIdentity, *sqlgraph.CreateSpec)
 	}
 	if value, ok := _c.mutation.EmailAtLogin(); ok {
 		_spec.SetField(authidentity.FieldEmailAtLogin, field.TypeString, value)
-		_node.EmailAtLogin = &value
+		_node.EmailAtLogin = value
 	}
 	if value, ok := _c.mutation.MetadataJSON(); ok {
 		_spec.SetField(authidentity.FieldMetadataJSON, field.TypeJSON, value)

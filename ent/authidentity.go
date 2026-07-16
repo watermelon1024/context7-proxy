@@ -33,7 +33,7 @@ type AuthIdentity struct {
 	// ProviderSubject holds the value of the "provider_subject" field.
 	ProviderSubject string `json:"provider_subject,omitempty"`
 	// EmailAtLogin holds the value of the "email_at_login" field.
-	EmailAtLogin *string `json:"email_at_login,omitempty"`
+	EmailAtLogin string `json:"email_at_login,omitempty"`
 	// MetadataJSON holds the value of the "metadata_json" field.
 	MetadataJSON map[string]interface{} `json:"metadata_json,omitempty"`
 	// Edges holds the relations/edges for other nodes in the graph.
@@ -149,8 +149,7 @@ func (_m *AuthIdentity) assignValues(columns []string, values []any) error {
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field email_at_login", values[i])
 			} else if value.Valid {
-				_m.EmailAtLogin = new(string)
-				*_m.EmailAtLogin = value.String
+				_m.EmailAtLogin = value.String
 			}
 		case authidentity.FieldMetadataJSON:
 			if value, ok := values[i].(*[]byte); !ok {
@@ -224,10 +223,8 @@ func (_m *AuthIdentity) String() string {
 	builder.WriteString("provider_subject=")
 	builder.WriteString(_m.ProviderSubject)
 	builder.WriteString(", ")
-	if v := _m.EmailAtLogin; v != nil {
-		builder.WriteString("email_at_login=")
-		builder.WriteString(*v)
-	}
+	builder.WriteString("email_at_login=")
+	builder.WriteString(_m.EmailAtLogin)
 	builder.WriteString(", ")
 	builder.WriteString("metadata_json=")
 	builder.WriteString(fmt.Sprintf("%v", _m.MetadataJSON))

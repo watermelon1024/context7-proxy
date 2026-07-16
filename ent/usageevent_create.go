@@ -252,12 +252,32 @@ func (_c *UsageEventCreate) check() error {
 	if _, ok := _c.mutation.RequestID(); !ok {
 		return &ValidationError{Name: "request_id", err: errors.New(`ent: missing required field "UsageEvent.request_id"`)}
 	}
+	if v, ok := _c.mutation.UserID(); ok {
+		if err := usageevent.UserIDValidator(v); err != nil {
+			return &ValidationError{Name: "user_id", err: fmt.Errorf(`ent: validator failed for field "UsageEvent.user_id": %w`, err)}
+		}
+	}
+	if v, ok := _c.mutation.APIKeyID(); ok {
+		if err := usageevent.APIKeyIDValidator(v); err != nil {
+			return &ValidationError{Name: "api_key_id", err: fmt.Errorf(`ent: validator failed for field "UsageEvent.api_key_id": %w`, err)}
+		}
+	}
+	if v, ok := _c.mutation.UpstreamCredentialID(); ok {
+		if err := usageevent.UpstreamCredentialIDValidator(v); err != nil {
+			return &ValidationError{Name: "upstream_credential_id", err: fmt.Errorf(`ent: validator failed for field "UsageEvent.upstream_credential_id": %w`, err)}
+		}
+	}
 	if _, ok := _c.mutation.Operation(); !ok {
 		return &ValidationError{Name: "operation", err: errors.New(`ent: missing required field "UsageEvent.operation"`)}
 	}
 	if v, ok := _c.mutation.Operation(); ok {
 		if err := usageevent.OperationValidator(v); err != nil {
 			return &ValidationError{Name: "operation", err: fmt.Errorf(`ent: validator failed for field "UsageEvent.operation": %w`, err)}
+		}
+	}
+	if v, ok := _c.mutation.LibraryID(); ok {
+		if err := usageevent.LibraryIDValidator(v); err != nil {
+			return &ValidationError{Name: "library_id", err: fmt.Errorf(`ent: validator failed for field "UsageEvent.library_id": %w`, err)}
 		}
 	}
 	if _, ok := _c.mutation.RequestBytes(); !ok {
@@ -288,6 +308,11 @@ func (_c *UsageEventCreate) check() error {
 	if v, ok := _c.mutation.ResponseBytes(); ok {
 		if err := usageevent.ResponseBytesValidator(v); err != nil {
 			return &ValidationError{Name: "response_bytes", err: fmt.Errorf(`ent: validator failed for field "UsageEvent.response_bytes": %w`, err)}
+		}
+	}
+	if v, ok := _c.mutation.ErrorCode(); ok {
+		if err := usageevent.ErrorCodeValidator(v); err != nil {
+			return &ValidationError{Name: "error_code", err: fmt.Errorf(`ent: validator failed for field "UsageEvent.error_code": %w`, err)}
 		}
 	}
 	if _, ok := _c.mutation.CreatedAt(); !ok {
@@ -335,7 +360,7 @@ func (_c *UsageEventCreate) createSpec() (*UsageEvent, *sqlgraph.CreateSpec) {
 	}
 	if value, ok := _c.mutation.LibraryID(); ok {
 		_spec.SetField(usageevent.FieldLibraryID, field.TypeString, value)
-		_node.LibraryID = &value
+		_node.LibraryID = value
 	}
 	if value, ok := _c.mutation.RequestBytes(); ok {
 		_spec.SetField(usageevent.FieldRequestBytes, field.TypeInt64, value)
@@ -359,7 +384,7 @@ func (_c *UsageEventCreate) createSpec() (*UsageEvent, *sqlgraph.CreateSpec) {
 	}
 	if value, ok := _c.mutation.ErrorCode(); ok {
 		_spec.SetField(usageevent.FieldErrorCode, field.TypeString, value)
-		_node.ErrorCode = &value
+		_node.ErrorCode = value
 	}
 	if value, ok := _c.mutation.CreatedAt(); ok {
 		_spec.SetField(usageevent.FieldCreatedAt, field.TypeTime, value)
@@ -379,7 +404,7 @@ func (_c *UsageEventCreate) createSpec() (*UsageEvent, *sqlgraph.CreateSpec) {
 		for _, k := range nodes {
 			edge.Target.Nodes = append(edge.Target.Nodes, k)
 		}
-		_node.UserID = &nodes[0]
+		_node.UserID = nodes[0]
 		_spec.Edges = append(_spec.Edges, edge)
 	}
 	if nodes := _c.mutation.APIKeyIDs(); len(nodes) > 0 {
@@ -396,7 +421,7 @@ func (_c *UsageEventCreate) createSpec() (*UsageEvent, *sqlgraph.CreateSpec) {
 		for _, k := range nodes {
 			edge.Target.Nodes = append(edge.Target.Nodes, k)
 		}
-		_node.APIKeyID = &nodes[0]
+		_node.APIKeyID = nodes[0]
 		_spec.Edges = append(_spec.Edges, edge)
 	}
 	if nodes := _c.mutation.UpstreamCredentialIDs(); len(nodes) > 0 {
@@ -413,7 +438,7 @@ func (_c *UsageEventCreate) createSpec() (*UsageEvent, *sqlgraph.CreateSpec) {
 		for _, k := range nodes {
 			edge.Target.Nodes = append(edge.Target.Nodes, k)
 		}
-		_node.UpstreamCredentialID = &nodes[0]
+		_node.UpstreamCredentialID = nodes[0]
 		_spec.Edges = append(_spec.Edges, edge)
 	}
 	return _node, _spec

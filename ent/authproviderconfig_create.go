@@ -258,6 +258,21 @@ func (_c *AuthProviderConfigCreate) check() error {
 	if _, ok := _c.mutation.Name(); !ok {
 		return &ValidationError{Name: "name", err: errors.New(`ent: missing required field "AuthProviderConfig.name"`)}
 	}
+	if v, ok := _c.mutation.IssuerURL(); ok {
+		if err := authproviderconfig.IssuerURLValidator(v); err != nil {
+			return &ValidationError{Name: "issuer_url", err: fmt.Errorf(`ent: validator failed for field "AuthProviderConfig.issuer_url": %w`, err)}
+		}
+	}
+	if v, ok := _c.mutation.ClientID(); ok {
+		if err := authproviderconfig.ClientIDValidator(v); err != nil {
+			return &ValidationError{Name: "client_id", err: fmt.Errorf(`ent: validator failed for field "AuthProviderConfig.client_id": %w`, err)}
+		}
+	}
+	if v, ok := _c.mutation.SecretFormatVersion(); ok {
+		if err := authproviderconfig.SecretFormatVersionValidator(v); err != nil {
+			return &ValidationError{Name: "secret_format_version", err: fmt.Errorf(`ent: validator failed for field "AuthProviderConfig.secret_format_version": %w`, err)}
+		}
+	}
 	if _, ok := _c.mutation.LoginEnabled(); !ok {
 		return &ValidationError{Name: "login_enabled", err: errors.New(`ent: missing required field "AuthProviderConfig.login_enabled"`)}
 	}
@@ -314,23 +329,23 @@ func (_c *AuthProviderConfigCreate) createSpec() (*AuthProviderConfig, *sqlgraph
 	}
 	if value, ok := _c.mutation.IssuerURL(); ok {
 		_spec.SetField(authproviderconfig.FieldIssuerURL, field.TypeString, value)
-		_node.IssuerURL = &value
+		_node.IssuerURL = value
 	}
 	if value, ok := _c.mutation.ClientID(); ok {
 		_spec.SetField(authproviderconfig.FieldClientID, field.TypeString, value)
-		_node.ClientID = &value
+		_node.ClientID = value
 	}
 	if value, ok := _c.mutation.SecretFormatVersion(); ok {
 		_spec.SetField(authproviderconfig.FieldSecretFormatVersion, field.TypeInt, value)
-		_node.SecretFormatVersion = &value
+		_node.SecretFormatVersion = value
 	}
 	if value, ok := _c.mutation.ClientSecretNonce(); ok {
 		_spec.SetField(authproviderconfig.FieldClientSecretNonce, field.TypeBytes, value)
-		_node.ClientSecretNonce = &value
+		_node.ClientSecretNonce = value
 	}
 	if value, ok := _c.mutation.ClientSecretCiphertext(); ok {
 		_spec.SetField(authproviderconfig.FieldClientSecretCiphertext, field.TypeBytes, value)
-		_node.ClientSecretCiphertext = &value
+		_node.ClientSecretCiphertext = value
 	}
 	if value, ok := _c.mutation.ScopesJSON(); ok {
 		_spec.SetField(authproviderconfig.FieldScopesJSON, field.TypeJSON, value)

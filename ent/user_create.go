@@ -311,6 +311,11 @@ func (_c *UserCreate) check() error {
 	if _, ok := _c.mutation.DisplayName(); !ok {
 		return &ValidationError{Name: "display_name", err: errors.New(`ent: missing required field "User.display_name"`)}
 	}
+	if v, ok := _c.mutation.PasswordHash(); ok {
+		if err := user.PasswordHashValidator(v); err != nil {
+			return &ValidationError{Name: "password_hash", err: fmt.Errorf(`ent: validator failed for field "User.password_hash": %w`, err)}
+		}
+	}
 	if _, ok := _c.mutation.Role(); !ok {
 		return &ValidationError{Name: "role", err: errors.New(`ent: missing required field "User.role"`)}
 	}
@@ -330,6 +335,11 @@ func (_c *UserCreate) check() error {
 	if v, ok := _c.mutation.DisabledReason(); ok {
 		if err := user.DisabledReasonValidator(v); err != nil {
 			return &ValidationError{Name: "disabled_reason", err: fmt.Errorf(`ent: validator failed for field "User.disabled_reason": %w`, err)}
+		}
+	}
+	if v, ok := _c.mutation.DisabledProviderConfigID(); ok {
+		if err := user.DisabledProviderConfigIDValidator(v); err != nil {
+			return &ValidationError{Name: "disabled_provider_config_id", err: fmt.Errorf(`ent: validator failed for field "User.disabled_provider_config_id": %w`, err)}
 		}
 	}
 	return nil
@@ -390,7 +400,7 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 	}
 	if value, ok := _c.mutation.PasswordHash(); ok {
 		_spec.SetField(user.FieldPasswordHash, field.TypeString, value)
-		_node.PasswordHash = &value
+		_node.PasswordHash = value
 	}
 	if value, ok := _c.mutation.Role(); ok {
 		_spec.SetField(user.FieldRole, field.TypeEnum, value)
@@ -402,7 +412,7 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 	}
 	if value, ok := _c.mutation.DisabledReason(); ok {
 		_spec.SetField(user.FieldDisabledReason, field.TypeEnum, value)
-		_node.DisabledReason = &value
+		_node.DisabledReason = value
 	}
 	if value, ok := _c.mutation.DeletedAt(); ok {
 		_spec.SetField(user.FieldDeletedAt, field.TypeTime, value)
@@ -422,7 +432,7 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 		for _, k := range nodes {
 			edge.Target.Nodes = append(edge.Target.Nodes, k)
 		}
-		_node.DisabledProviderConfigID = &nodes[0]
+		_node.DisabledProviderConfigID = nodes[0]
 		_spec.Edges = append(_spec.Edges, edge)
 	}
 	if nodes := _c.mutation.IdentitiesIDs(); len(nodes) > 0 {

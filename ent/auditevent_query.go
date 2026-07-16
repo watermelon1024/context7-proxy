@@ -405,10 +405,7 @@ func (_q *AuditEventQuery) loadActor(ctx context.Context, query *UserQuery, node
 	ids := make([]int64, 0, len(nodes))
 	nodeids := make(map[int64][]*AuditEvent)
 	for i := range nodes {
-		if nodes[i].ActorUserID == nil {
-			continue
-		}
-		fk := *nodes[i].ActorUserID
+		fk := nodes[i].ActorUserID
 		if _, ok := nodeids[fk]; !ok {
 			ids = append(ids, fk)
 		}

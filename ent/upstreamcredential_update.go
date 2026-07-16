@@ -346,6 +346,11 @@ func (_u *UpstreamCredentialUpdate) check() error {
 			return &ValidationError{Name: "rate_limit_strikes", err: fmt.Errorf(`ent: validator failed for field "UpstreamCredential.rate_limit_strikes": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.LastErrorMessage(); ok {
+		if err := upstreamcredential.LastErrorMessageValidator(v); err != nil {
+			return &ValidationError{Name: "last_error_message", err: fmt.Errorf(`ent: validator failed for field "UpstreamCredential.last_error_message": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -785,6 +790,11 @@ func (_u *UpstreamCredentialUpdateOne) check() error {
 	if v, ok := _u.mutation.RateLimitStrikes(); ok {
 		if err := upstreamcredential.RateLimitStrikesValidator(v); err != nil {
 			return &ValidationError{Name: "rate_limit_strikes", err: fmt.Errorf(`ent: validator failed for field "UpstreamCredential.rate_limit_strikes": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.LastErrorMessage(); ok {
+		if err := upstreamcredential.LastErrorMessageValidator(v); err != nil {
+			return &ValidationError{Name: "last_error_message", err: fmt.Errorf(`ent: validator failed for field "UpstreamCredential.last_error_message": %w`, err)}
 		}
 	}
 	return nil

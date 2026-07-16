@@ -27,15 +27,15 @@ type AuthProviderConfig struct {
 	// Name holds the value of the "name" field.
 	Name string `json:"name,omitempty"`
 	// IssuerURL holds the value of the "issuer_url" field.
-	IssuerURL *string `json:"issuer_url,omitempty"`
+	IssuerURL string `json:"issuer_url,omitempty"`
 	// ClientID holds the value of the "client_id" field.
-	ClientID *string `json:"client_id,omitempty"`
+	ClientID string `json:"client_id,omitempty"`
 	// SecretFormatVersion holds the value of the "secret_format_version" field.
-	SecretFormatVersion *int `json:"secret_format_version,omitempty"`
+	SecretFormatVersion int `json:"secret_format_version,omitempty"`
 	// ClientSecretNonce holds the value of the "client_secret_nonce" field.
-	ClientSecretNonce *[]byte `json:"-"`
+	ClientSecretNonce []byte `json:"-"`
 	// ClientSecretCiphertext holds the value of the "client_secret_ciphertext" field.
-	ClientSecretCiphertext *[]byte `json:"-"`
+	ClientSecretCiphertext []byte `json:"-"`
 	// ScopesJSON holds the value of the "scopes_json" field.
 	ScopesJSON []string `json:"scopes_json,omitempty"`
 	// LoginEnabled holds the value of the "login_enabled" field.
@@ -141,34 +141,31 @@ func (_m *AuthProviderConfig) assignValues(columns []string, values []any) error
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field issuer_url", values[i])
 			} else if value.Valid {
-				_m.IssuerURL = new(string)
-				*_m.IssuerURL = value.String
+				_m.IssuerURL = value.String
 			}
 		case authproviderconfig.FieldClientID:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field client_id", values[i])
 			} else if value.Valid {
-				_m.ClientID = new(string)
-				*_m.ClientID = value.String
+				_m.ClientID = value.String
 			}
 		case authproviderconfig.FieldSecretFormatVersion:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field secret_format_version", values[i])
 			} else if value.Valid {
-				_m.SecretFormatVersion = new(int)
-				*_m.SecretFormatVersion = int(value.Int64)
+				_m.SecretFormatVersion = int(value.Int64)
 			}
 		case authproviderconfig.FieldClientSecretNonce:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field client_secret_nonce", values[i])
 			} else if value != nil {
-				_m.ClientSecretNonce = value
+				_m.ClientSecretNonce = *value
 			}
 		case authproviderconfig.FieldClientSecretCiphertext:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field client_secret_ciphertext", values[i])
 			} else if value != nil {
-				_m.ClientSecretCiphertext = value
+				_m.ClientSecretCiphertext = *value
 			}
 		case authproviderconfig.FieldScopesJSON:
 			if value, ok := values[i].(*[]byte); !ok {
@@ -248,20 +245,14 @@ func (_m *AuthProviderConfig) String() string {
 	builder.WriteString("name=")
 	builder.WriteString(_m.Name)
 	builder.WriteString(", ")
-	if v := _m.IssuerURL; v != nil {
-		builder.WriteString("issuer_url=")
-		builder.WriteString(*v)
-	}
+	builder.WriteString("issuer_url=")
+	builder.WriteString(_m.IssuerURL)
 	builder.WriteString(", ")
-	if v := _m.ClientID; v != nil {
-		builder.WriteString("client_id=")
-		builder.WriteString(*v)
-	}
+	builder.WriteString("client_id=")
+	builder.WriteString(_m.ClientID)
 	builder.WriteString(", ")
-	if v := _m.SecretFormatVersion; v != nil {
-		builder.WriteString("secret_format_version=")
-		builder.WriteString(fmt.Sprintf("%v", *v))
-	}
+	builder.WriteString("secret_format_version=")
+	builder.WriteString(fmt.Sprintf("%v", _m.SecretFormatVersion))
 	builder.WriteString(", ")
 	builder.WriteString("client_secret_nonce=<sensitive>")
 	builder.WriteString(", ")

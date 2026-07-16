@@ -538,10 +538,7 @@ func (_q *UserQuery) loadDisabledProviderConfig(ctx context.Context, query *Auth
 	ids := make([]int64, 0, len(nodes))
 	nodeids := make(map[int64][]*User)
 	for i := range nodes {
-		if nodes[i].DisabledProviderConfigID == nil {
-			continue
-		}
-		fk := *nodes[i].DisabledProviderConfigID
+		fk := nodes[i].DisabledProviderConfigID
 		if _, ok := nodeids[fk]; !ok {
 			ids = append(ids, fk)
 		}

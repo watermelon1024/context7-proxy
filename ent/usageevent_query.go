@@ -491,10 +491,7 @@ func (_q *UsageEventQuery) loadUser(ctx context.Context, query *UserQuery, nodes
 	ids := make([]int64, 0, len(nodes))
 	nodeids := make(map[int64][]*UsageEvent)
 	for i := range nodes {
-		if nodes[i].UserID == nil {
-			continue
-		}
-		fk := *nodes[i].UserID
+		fk := nodes[i].UserID
 		if _, ok := nodeids[fk]; !ok {
 			ids = append(ids, fk)
 		}
@@ -523,10 +520,7 @@ func (_q *UsageEventQuery) loadAPIKey(ctx context.Context, query *APIKeyQuery, n
 	ids := make([]int64, 0, len(nodes))
 	nodeids := make(map[int64][]*UsageEvent)
 	for i := range nodes {
-		if nodes[i].APIKeyID == nil {
-			continue
-		}
-		fk := *nodes[i].APIKeyID
+		fk := nodes[i].APIKeyID
 		if _, ok := nodeids[fk]; !ok {
 			ids = append(ids, fk)
 		}
@@ -555,10 +549,7 @@ func (_q *UsageEventQuery) loadUpstreamCredential(ctx context.Context, query *Up
 	ids := make([]int64, 0, len(nodes))
 	nodeids := make(map[int64][]*UsageEvent)
 	for i := range nodes {
-		if nodes[i].UpstreamCredentialID == nil {
-			continue
-		}
-		fk := *nodes[i].UpstreamCredentialID
+		fk := nodes[i].UpstreamCredentialID
 		if _, ok := nodeids[fk]; !ok {
 			ids = append(ids, fk)
 		}

@@ -104,6 +104,14 @@ func ValidColumn(column string) bool {
 }
 
 var (
+	// ReturnPathValidator is a validator for the "return_path" field. It is called by the builders before save.
+	ReturnPathValidator func(string) error
+	// CodeVerifierValidator is a validator for the "code_verifier" field. It is called by the builders before save.
+	CodeVerifierValidator func(string) error
+	// UserIDValidator is a validator for the "user_id" field. It is called by the builders before save.
+	UserIDValidator func(int64) error
+	// PanelSessionIDValidator is a validator for the "panel_session_id" field. It is called by the builders before save.
+	PanelSessionIDValidator func(int64) error
 	// DefaultCreatedAt holds the default value on creation for the "created_at" field.
 	DefaultCreatedAt func() time.Time
 )

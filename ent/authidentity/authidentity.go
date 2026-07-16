@@ -83,6 +83,8 @@ var (
 	DefaultUpdatedAt func() time.Time
 	// UpdateDefaultUpdatedAt holds the default value on update for the "updated_at" field.
 	UpdateDefaultUpdatedAt func() time.Time
+	// EmailAtLoginValidator is a validator for the "email_at_login" field. It is called by the builders before save.
+	EmailAtLoginValidator func(string) error
 )
 
 // Provider defines the type for the "provider" enum field.

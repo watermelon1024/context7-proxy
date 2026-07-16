@@ -45,8 +45,8 @@ func (UpstreamCredential) Fields() []ent.Field {
 		field.Enum("provider").Values("context7").Default("context7"),
 		field.Enum("credential_type").Values("api_key").Default("api_key"),
 		field.Int("secret_format_version").Default(1),
-		field.Bytes("secret_nonce").Optional().Nillable().Sensitive(),
-		field.Bytes("secret_ciphertext").Optional().Nillable().Sensitive(),
+		field.Bytes("secret_nonce").Optional().Sensitive(),
+		field.Bytes("secret_ciphertext").Optional().Sensitive(),
 		field.Enum("status").Values("active", "disabled", "error", "retired").Default("active"),
 		field.Int("priority").Default(0),
 		field.Int("max_concurrency").Default(0).NonNegative(),
@@ -54,7 +54,7 @@ func (UpstreamCredential) Fields() []ent.Field {
 		field.Int("rate_limit_strikes").Default(0).NonNegative(),
 		field.Time("last_used_at").Optional().Nillable(),
 		field.Time("last_error_at").Optional().Nillable(),
-		field.String("last_error_message").Optional().Nillable(),
+		field.String("last_error_message").Optional().NotEmpty(),
 	}
 }
 
@@ -68,17 +68,17 @@ func (UsageEvent) Fields() []ent.Field {
 	return []ent.Field{
 		idField(),
 		field.String("request_id").Unique(),
-		field.Int64("user_id").Optional().Nillable(),
-		field.Int64("api_key_id").Optional().Nillable(),
-		field.Int64("upstream_credential_id").Optional().Nillable(),
+		field.Int64("user_id").Optional().Positive(),
+		field.Int64("api_key_id").Optional().Positive(),
+		field.Int64("upstream_credential_id").Optional().Positive(),
 		field.Enum("operation").Values("library_search", "context", "cli_event"),
-		field.String("library_id").Optional().Nillable(),
+		field.String("library_id").Optional().NotEmpty(),
 		field.Int64("request_bytes").Default(0).NonNegative(),
 		field.Int("status_code"),
 		field.Bool("success"),
 		field.Int64("latency_ms").Default(0).NonNegative(),
 		field.Int64("response_bytes").Default(0).NonNegative(),
-		field.String("error_code").Optional().Nillable(),
+		field.String("error_code").Optional().NotEmpty(),
 		field.Time("created_at").Default(time.Now).Immutable(),
 	}
 }
@@ -109,9 +109,9 @@ func (UsageDailyRollup) Fields() []ent.Field {
 	return []ent.Field{
 		idField(),
 		field.Time("bucket_date"),
-		field.Int64("user_id").Optional().Nillable(),
-		field.Int64("api_key_id").Optional().Nillable(),
-		field.Int64("upstream_credential_id").Optional().Nillable(),
+		field.Int64("user_id").Optional().Positive(),
+		field.Int64("api_key_id").Optional().Positive(),
+		field.Int64("upstream_credential_id").Optional().Positive(),
 		field.Enum("operation").Values("library_search", "context", "cli_event"),
 		field.Int("status_code"),
 		field.Int64("request_count").Default(0).NonNegative(),

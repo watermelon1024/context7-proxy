@@ -323,9 +323,29 @@ func (_u *UsageEventUpdate) ExecX(ctx context.Context) {
 
 // check runs all checks and user-defined validators on the builder.
 func (_u *UsageEventUpdate) check() error {
+	if v, ok := _u.mutation.UserID(); ok {
+		if err := usageevent.UserIDValidator(v); err != nil {
+			return &ValidationError{Name: "user_id", err: fmt.Errorf(`ent: validator failed for field "UsageEvent.user_id": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.APIKeyID(); ok {
+		if err := usageevent.APIKeyIDValidator(v); err != nil {
+			return &ValidationError{Name: "api_key_id", err: fmt.Errorf(`ent: validator failed for field "UsageEvent.api_key_id": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.UpstreamCredentialID(); ok {
+		if err := usageevent.UpstreamCredentialIDValidator(v); err != nil {
+			return &ValidationError{Name: "upstream_credential_id", err: fmt.Errorf(`ent: validator failed for field "UsageEvent.upstream_credential_id": %w`, err)}
+		}
+	}
 	if v, ok := _u.mutation.Operation(); ok {
 		if err := usageevent.OperationValidator(v); err != nil {
 			return &ValidationError{Name: "operation", err: fmt.Errorf(`ent: validator failed for field "UsageEvent.operation": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.LibraryID(); ok {
+		if err := usageevent.LibraryIDValidator(v); err != nil {
+			return &ValidationError{Name: "library_id", err: fmt.Errorf(`ent: validator failed for field "UsageEvent.library_id": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.RequestBytes(); ok {
@@ -341,6 +361,11 @@ func (_u *UsageEventUpdate) check() error {
 	if v, ok := _u.mutation.ResponseBytes(); ok {
 		if err := usageevent.ResponseBytesValidator(v); err != nil {
 			return &ValidationError{Name: "response_bytes", err: fmt.Errorf(`ent: validator failed for field "UsageEvent.response_bytes": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.ErrorCode(); ok {
+		if err := usageevent.ErrorCodeValidator(v); err != nil {
+			return &ValidationError{Name: "error_code", err: fmt.Errorf(`ent: validator failed for field "UsageEvent.error_code": %w`, err)}
 		}
 	}
 	return nil
@@ -816,9 +841,29 @@ func (_u *UsageEventUpdateOne) ExecX(ctx context.Context) {
 
 // check runs all checks and user-defined validators on the builder.
 func (_u *UsageEventUpdateOne) check() error {
+	if v, ok := _u.mutation.UserID(); ok {
+		if err := usageevent.UserIDValidator(v); err != nil {
+			return &ValidationError{Name: "user_id", err: fmt.Errorf(`ent: validator failed for field "UsageEvent.user_id": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.APIKeyID(); ok {
+		if err := usageevent.APIKeyIDValidator(v); err != nil {
+			return &ValidationError{Name: "api_key_id", err: fmt.Errorf(`ent: validator failed for field "UsageEvent.api_key_id": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.UpstreamCredentialID(); ok {
+		if err := usageevent.UpstreamCredentialIDValidator(v); err != nil {
+			return &ValidationError{Name: "upstream_credential_id", err: fmt.Errorf(`ent: validator failed for field "UsageEvent.upstream_credential_id": %w`, err)}
+		}
+	}
 	if v, ok := _u.mutation.Operation(); ok {
 		if err := usageevent.OperationValidator(v); err != nil {
 			return &ValidationError{Name: "operation", err: fmt.Errorf(`ent: validator failed for field "UsageEvent.operation": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.LibraryID(); ok {
+		if err := usageevent.LibraryIDValidator(v); err != nil {
+			return &ValidationError{Name: "library_id", err: fmt.Errorf(`ent: validator failed for field "UsageEvent.library_id": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.RequestBytes(); ok {
@@ -834,6 +879,11 @@ func (_u *UsageEventUpdateOne) check() error {
 	if v, ok := _u.mutation.ResponseBytes(); ok {
 		if err := usageevent.ResponseBytesValidator(v); err != nil {
 			return &ValidationError{Name: "response_bytes", err: fmt.Errorf(`ent: validator failed for field "UsageEvent.response_bytes": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.ErrorCode(); ok {
+		if err := usageevent.ErrorCodeValidator(v); err != nil {
+			return &ValidationError{Name: "error_code", err: fmt.Errorf(`ent: validator failed for field "UsageEvent.error_code": %w`, err)}
 		}
 	}
 	return nil

@@ -28,13 +28,13 @@ type AuditEvent struct{ ent.Schema }
 func (AuditEvent) Fields() []ent.Field {
 	return []ent.Field{
 		idField(),
-		field.Int64("actor_user_id").Optional().Nillable(),
+		field.Int64("actor_user_id").Optional().Positive(),
 		field.String("target_type"),
 		field.Int64("target_id"),
 		field.String("action"),
 		field.JSON("changes_json", map[string]any{}).Optional(),
-		field.String("ip_address").Optional().Nillable(),
-		field.String("user_agent").Optional().Nillable(),
+		field.String("ip_address").Optional().NotEmpty(),
+		field.String("user_agent").Optional().NotEmpty(),
 		field.Time("created_at").Default(time.Now).Immutable(),
 	}
 }

@@ -115,6 +115,10 @@ var (
 	UpdateDefaultUpdatedAt func() time.Time
 	// DefaultDisplayName holds the default value on creation for the "display_name" field.
 	DefaultDisplayName string
+	// PasswordHashValidator is a validator for the "password_hash" field. It is called by the builders before save.
+	PasswordHashValidator func(string) error
+	// DisabledProviderConfigIDValidator is a validator for the "disabled_provider_config_id" field. It is called by the builders before save.
+	DisabledProviderConfigIDValidator func(int64) error
 )
 
 // Role defines the type for the "role" enum field.

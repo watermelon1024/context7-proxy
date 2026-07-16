@@ -95,6 +95,12 @@ var (
 	DefaultUpdatedAt func() time.Time
 	// UpdateDefaultUpdatedAt holds the default value on update for the "updated_at" field.
 	UpdateDefaultUpdatedAt func() time.Time
+	// IssuerURLValidator is a validator for the "issuer_url" field. It is called by the builders before save.
+	IssuerURLValidator func(string) error
+	// ClientIDValidator is a validator for the "client_id" field. It is called by the builders before save.
+	ClientIDValidator func(string) error
+	// SecretFormatVersionValidator is a validator for the "secret_format_version" field. It is called by the builders before save.
+	SecretFormatVersionValidator func(int) error
 	// DefaultLoginEnabled holds the default value on creation for the "login_enabled" field.
 	DefaultLoginEnabled bool
 	// DefaultLinkingEnabled holds the default value on creation for the "linking_enabled" field.

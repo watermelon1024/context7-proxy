@@ -31,17 +31,17 @@ type OAuthState struct {
 	// RedirectURI holds the value of the "redirect_uri" field.
 	RedirectURI string `json:"redirect_uri,omitempty"`
 	// ReturnPath holds the value of the "return_path" field.
-	ReturnPath *string `json:"return_path,omitempty"`
+	ReturnPath string `json:"return_path,omitempty"`
 	// CodeVerifier holds the value of the "code_verifier" field.
-	CodeVerifier *string `json:"-"`
+	CodeVerifier string `json:"-"`
 	// OidcNonceHash holds the value of the "oidc_nonce_hash" field.
-	OidcNonceHash *[]byte `json:"-"`
+	OidcNonceHash []byte `json:"-"`
 	// Intent holds the value of the "intent" field.
 	Intent oauthstate.Intent `json:"intent,omitempty"`
 	// UserID holds the value of the "user_id" field.
-	UserID *int64 `json:"user_id,omitempty"`
+	UserID int64 `json:"user_id,omitempty"`
 	// PanelSessionID holds the value of the "panel_session_id" field.
-	PanelSessionID *int64 `json:"panel_session_id,omitempty"`
+	PanelSessionID int64 `json:"panel_session_id,omitempty"`
 	// ExpiresAt holds the value of the "expires_at" field.
 	ExpiresAt time.Time `json:"expires_at,omitempty"`
 	// ConsumedAt holds the value of the "consumed_at" field.
@@ -168,21 +168,19 @@ func (_m *OAuthState) assignValues(columns []string, values []any) error {
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field return_path", values[i])
 			} else if value.Valid {
-				_m.ReturnPath = new(string)
-				*_m.ReturnPath = value.String
+				_m.ReturnPath = value.String
 			}
 		case oauthstate.FieldCodeVerifier:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field code_verifier", values[i])
 			} else if value.Valid {
-				_m.CodeVerifier = new(string)
-				*_m.CodeVerifier = value.String
+				_m.CodeVerifier = value.String
 			}
 		case oauthstate.FieldOidcNonceHash:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field oidc_nonce_hash", values[i])
 			} else if value != nil {
-				_m.OidcNonceHash = value
+				_m.OidcNonceHash = *value
 			}
 		case oauthstate.FieldIntent:
 			if value, ok := values[i].(*sql.NullString); !ok {
@@ -194,15 +192,13 @@ func (_m *OAuthState) assignValues(columns []string, values []any) error {
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field user_id", values[i])
 			} else if value.Valid {
-				_m.UserID = new(int64)
-				*_m.UserID = value.Int64
+				_m.UserID = value.Int64
 			}
 		case oauthstate.FieldPanelSessionID:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field panel_session_id", values[i])
 			} else if value.Valid {
-				_m.PanelSessionID = new(int64)
-				*_m.PanelSessionID = value.Int64
+				_m.PanelSessionID = value.Int64
 			}
 		case oauthstate.FieldExpiresAt:
 			if value, ok := values[i].(*sql.NullTime); !ok {
@@ -287,10 +283,8 @@ func (_m *OAuthState) String() string {
 	builder.WriteString("redirect_uri=")
 	builder.WriteString(_m.RedirectURI)
 	builder.WriteString(", ")
-	if v := _m.ReturnPath; v != nil {
-		builder.WriteString("return_path=")
-		builder.WriteString(*v)
-	}
+	builder.WriteString("return_path=")
+	builder.WriteString(_m.ReturnPath)
 	builder.WriteString(", ")
 	builder.WriteString("code_verifier=<sensitive>")
 	builder.WriteString(", ")
@@ -299,15 +293,11 @@ func (_m *OAuthState) String() string {
 	builder.WriteString("intent=")
 	builder.WriteString(fmt.Sprintf("%v", _m.Intent))
 	builder.WriteString(", ")
-	if v := _m.UserID; v != nil {
-		builder.WriteString("user_id=")
-		builder.WriteString(fmt.Sprintf("%v", *v))
-	}
+	builder.WriteString("user_id=")
+	builder.WriteString(fmt.Sprintf("%v", _m.UserID))
 	builder.WriteString(", ")
-	if v := _m.PanelSessionID; v != nil {
-		builder.WriteString("panel_session_id=")
-		builder.WriteString(fmt.Sprintf("%v", *v))
-	}
+	builder.WriteString("panel_session_id=")
+	builder.WriteString(fmt.Sprintf("%v", _m.PanelSessionID))
 	builder.WriteString(", ")
 	builder.WriteString("expires_at=")
 	builder.WriteString(_m.ExpiresAt.Format(time.ANSIC))

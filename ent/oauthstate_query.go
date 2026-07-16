@@ -520,10 +520,7 @@ func (_q *OAuthStateQuery) loadUser(ctx context.Context, query *UserQuery, nodes
 	ids := make([]int64, 0, len(nodes))
 	nodeids := make(map[int64][]*OAuthState)
 	for i := range nodes {
-		if nodes[i].UserID == nil {
-			continue
-		}
-		fk := *nodes[i].UserID
+		fk := nodes[i].UserID
 		if _, ok := nodeids[fk]; !ok {
 			ids = append(ids, fk)
 		}
@@ -552,10 +549,7 @@ func (_q *OAuthStateQuery) loadPanelSession(ctx context.Context, query *PanelSes
 	ids := make([]int64, 0, len(nodes))
 	nodeids := make(map[int64][]*OAuthState)
 	for i := range nodes {
-		if nodes[i].PanelSessionID == nil {
-			continue
-		}
-		fk := *nodes[i].PanelSessionID
+		fk := nodes[i].PanelSessionID
 		if _, ok := nodeids[fk]; !ok {
 			ids = append(ids, fk)
 		}

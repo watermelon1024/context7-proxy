@@ -356,6 +356,11 @@ func (_c *UpstreamCredentialCreate) check() error {
 			return &ValidationError{Name: "rate_limit_strikes", err: fmt.Errorf(`ent: validator failed for field "UpstreamCredential.rate_limit_strikes": %w`, err)}
 		}
 	}
+	if v, ok := _c.mutation.LastErrorMessage(); ok {
+		if err := upstreamcredential.LastErrorMessageValidator(v); err != nil {
+			return &ValidationError{Name: "last_error_message", err: fmt.Errorf(`ent: validator failed for field "UpstreamCredential.last_error_message": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -414,11 +419,11 @@ func (_c *UpstreamCredentialCreate) createSpec() (*UpstreamCredential, *sqlgraph
 	}
 	if value, ok := _c.mutation.SecretNonce(); ok {
 		_spec.SetField(upstreamcredential.FieldSecretNonce, field.TypeBytes, value)
-		_node.SecretNonce = &value
+		_node.SecretNonce = value
 	}
 	if value, ok := _c.mutation.SecretCiphertext(); ok {
 		_spec.SetField(upstreamcredential.FieldSecretCiphertext, field.TypeBytes, value)
-		_node.SecretCiphertext = &value
+		_node.SecretCiphertext = value
 	}
 	if value, ok := _c.mutation.Status(); ok {
 		_spec.SetField(upstreamcredential.FieldStatus, field.TypeEnum, value)
@@ -450,7 +455,7 @@ func (_c *UpstreamCredentialCreate) createSpec() (*UpstreamCredential, *sqlgraph
 	}
 	if value, ok := _c.mutation.LastErrorMessage(); ok {
 		_spec.SetField(upstreamcredential.FieldLastErrorMessage, field.TypeString, value)
-		_node.LastErrorMessage = &value
+		_node.LastErrorMessage = value
 	}
 	return _node, _spec
 }

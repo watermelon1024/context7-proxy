@@ -1077,7 +1077,7 @@ func (m *AuditEventMutation) ActorUserID() (r int64, exists bool) {
 // OldActorUserID returns the old "actor_user_id" field's value of the AuditEvent entity.
 // If the AuditEvent object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *AuditEventMutation) OldActorUserID(ctx context.Context) (v *int64, err error) {
+func (m *AuditEventMutation) OldActorUserID(ctx context.Context) (v int64, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldActorUserID is only allowed on UpdateOne operations")
 	}
@@ -1303,7 +1303,7 @@ func (m *AuditEventMutation) IPAddress() (r string, exists bool) {
 // OldIPAddress returns the old "ip_address" field's value of the AuditEvent entity.
 // If the AuditEvent object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *AuditEventMutation) OldIPAddress(ctx context.Context) (v *string, err error) {
+func (m *AuditEventMutation) OldIPAddress(ctx context.Context) (v string, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldIPAddress is only allowed on UpdateOne operations")
 	}
@@ -1352,7 +1352,7 @@ func (m *AuditEventMutation) UserAgent() (r string, exists bool) {
 // OldUserAgent returns the old "user_agent" field's value of the AuditEvent entity.
 // If the AuditEvent object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *AuditEventMutation) OldUserAgent(ctx context.Context) (v *string, err error) {
+func (m *AuditEventMutation) OldUserAgent(ctx context.Context) (v string, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldUserAgent is only allowed on UpdateOne operations")
 	}
@@ -2185,7 +2185,7 @@ func (m *AuthIdentityMutation) EmailAtLogin() (r string, exists bool) {
 // OldEmailAtLogin returns the old "email_at_login" field's value of the AuthIdentity entity.
 // If the AuthIdentity object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *AuthIdentityMutation) OldEmailAtLogin(ctx context.Context) (v *string, err error) {
+func (m *AuthIdentityMutation) OldEmailAtLogin(ctx context.Context) (v string, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldEmailAtLogin is only allowed on UpdateOne operations")
 	}
@@ -2977,7 +2977,7 @@ func (m *AuthProviderConfigMutation) IssuerURL() (r string, exists bool) {
 // OldIssuerURL returns the old "issuer_url" field's value of the AuthProviderConfig entity.
 // If the AuthProviderConfig object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *AuthProviderConfigMutation) OldIssuerURL(ctx context.Context) (v *string, err error) {
+func (m *AuthProviderConfigMutation) OldIssuerURL(ctx context.Context) (v string, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldIssuerURL is only allowed on UpdateOne operations")
 	}
@@ -3026,7 +3026,7 @@ func (m *AuthProviderConfigMutation) ClientID() (r string, exists bool) {
 // OldClientID returns the old "client_id" field's value of the AuthProviderConfig entity.
 // If the AuthProviderConfig object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *AuthProviderConfigMutation) OldClientID(ctx context.Context) (v *string, err error) {
+func (m *AuthProviderConfigMutation) OldClientID(ctx context.Context) (v string, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldClientID is only allowed on UpdateOne operations")
 	}
@@ -3076,7 +3076,7 @@ func (m *AuthProviderConfigMutation) SecretFormatVersion() (r int, exists bool) 
 // OldSecretFormatVersion returns the old "secret_format_version" field's value of the AuthProviderConfig entity.
 // If the AuthProviderConfig object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *AuthProviderConfigMutation) OldSecretFormatVersion(ctx context.Context) (v *int, err error) {
+func (m *AuthProviderConfigMutation) OldSecretFormatVersion(ctx context.Context) (v int, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldSecretFormatVersion is only allowed on UpdateOne operations")
 	}
@@ -3145,7 +3145,7 @@ func (m *AuthProviderConfigMutation) ClientSecretNonce() (r []byte, exists bool)
 // OldClientSecretNonce returns the old "client_secret_nonce" field's value of the AuthProviderConfig entity.
 // If the AuthProviderConfig object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *AuthProviderConfigMutation) OldClientSecretNonce(ctx context.Context) (v *[]byte, err error) {
+func (m *AuthProviderConfigMutation) OldClientSecretNonce(ctx context.Context) (v []byte, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldClientSecretNonce is only allowed on UpdateOne operations")
 	}
@@ -3194,7 +3194,7 @@ func (m *AuthProviderConfigMutation) ClientSecretCiphertext() (r []byte, exists 
 // OldClientSecretCiphertext returns the old "client_secret_ciphertext" field's value of the AuthProviderConfig entity.
 // If the AuthProviderConfig object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *AuthProviderConfigMutation) OldClientSecretCiphertext(ctx context.Context) (v *[]byte, err error) {
+func (m *AuthProviderConfigMutation) OldClientSecretCiphertext(ctx context.Context) (v []byte, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldClientSecretCiphertext is only allowed on UpdateOne operations")
 	}
@@ -5621,7 +5621,7 @@ func (m *OAuthStateMutation) ReturnPath() (r string, exists bool) {
 // OldReturnPath returns the old "return_path" field's value of the OAuthState entity.
 // If the OAuthState object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *OAuthStateMutation) OldReturnPath(ctx context.Context) (v *string, err error) {
+func (m *OAuthStateMutation) OldReturnPath(ctx context.Context) (v string, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldReturnPath is only allowed on UpdateOne operations")
 	}
@@ -5670,7 +5670,7 @@ func (m *OAuthStateMutation) CodeVerifier() (r string, exists bool) {
 // OldCodeVerifier returns the old "code_verifier" field's value of the OAuthState entity.
 // If the OAuthState object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *OAuthStateMutation) OldCodeVerifier(ctx context.Context) (v *string, err error) {
+func (m *OAuthStateMutation) OldCodeVerifier(ctx context.Context) (v string, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldCodeVerifier is only allowed on UpdateOne operations")
 	}
@@ -5719,7 +5719,7 @@ func (m *OAuthStateMutation) OidcNonceHash() (r []byte, exists bool) {
 // OldOidcNonceHash returns the old "oidc_nonce_hash" field's value of the OAuthState entity.
 // If the OAuthState object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *OAuthStateMutation) OldOidcNonceHash(ctx context.Context) (v *[]byte, err error) {
+func (m *OAuthStateMutation) OldOidcNonceHash(ctx context.Context) (v []byte, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldOidcNonceHash is only allowed on UpdateOne operations")
 	}
@@ -5804,7 +5804,7 @@ func (m *OAuthStateMutation) UserID() (r int64, exists bool) {
 // OldUserID returns the old "user_id" field's value of the OAuthState entity.
 // If the OAuthState object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *OAuthStateMutation) OldUserID(ctx context.Context) (v *int64, err error) {
+func (m *OAuthStateMutation) OldUserID(ctx context.Context) (v int64, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldUserID is only allowed on UpdateOne operations")
 	}
@@ -5853,7 +5853,7 @@ func (m *OAuthStateMutation) PanelSessionID() (r int64, exists bool) {
 // OldPanelSessionID returns the old "panel_session_id" field's value of the OAuthState entity.
 // If the OAuthState object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *OAuthStateMutation) OldPanelSessionID(ctx context.Context) (v *int64, err error) {
+func (m *OAuthStateMutation) OldPanelSessionID(ctx context.Context) (v int64, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldPanelSessionID is only allowed on UpdateOne operations")
 	}
@@ -9183,7 +9183,7 @@ func (m *UpstreamCredentialMutation) SecretNonce() (r []byte, exists bool) {
 // OldSecretNonce returns the old "secret_nonce" field's value of the UpstreamCredential entity.
 // If the UpstreamCredential object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *UpstreamCredentialMutation) OldSecretNonce(ctx context.Context) (v *[]byte, err error) {
+func (m *UpstreamCredentialMutation) OldSecretNonce(ctx context.Context) (v []byte, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldSecretNonce is only allowed on UpdateOne operations")
 	}
@@ -9232,7 +9232,7 @@ func (m *UpstreamCredentialMutation) SecretCiphertext() (r []byte, exists bool) 
 // OldSecretCiphertext returns the old "secret_ciphertext" field's value of the UpstreamCredential entity.
 // If the UpstreamCredential object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *UpstreamCredentialMutation) OldSecretCiphertext(ctx context.Context) (v *[]byte, err error) {
+func (m *UpstreamCredentialMutation) OldSecretCiphertext(ctx context.Context) (v []byte, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldSecretCiphertext is only allowed on UpdateOne operations")
 	}
@@ -9632,7 +9632,7 @@ func (m *UpstreamCredentialMutation) LastErrorMessage() (r string, exists bool) 
 // OldLastErrorMessage returns the old "last_error_message" field's value of the UpstreamCredential entity.
 // If the UpstreamCredential object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *UpstreamCredentialMutation) OldLastErrorMessage(ctx context.Context) (v *string, err error) {
+func (m *UpstreamCredentialMutation) OldLastErrorMessage(ctx context.Context) (v string, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldLastErrorMessage is only allowed on UpdateOne operations")
 	}
@@ -10451,7 +10451,7 @@ func (m *UsageDailyRollupMutation) UserID() (r int64, exists bool) {
 // OldUserID returns the old "user_id" field's value of the UsageDailyRollup entity.
 // If the UsageDailyRollup object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *UsageDailyRollupMutation) OldUserID(ctx context.Context) (v *int64, err error) {
+func (m *UsageDailyRollupMutation) OldUserID(ctx context.Context) (v int64, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldUserID is only allowed on UpdateOne operations")
 	}
@@ -10500,7 +10500,7 @@ func (m *UsageDailyRollupMutation) APIKeyID() (r int64, exists bool) {
 // OldAPIKeyID returns the old "api_key_id" field's value of the UsageDailyRollup entity.
 // If the UsageDailyRollup object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *UsageDailyRollupMutation) OldAPIKeyID(ctx context.Context) (v *int64, err error) {
+func (m *UsageDailyRollupMutation) OldAPIKeyID(ctx context.Context) (v int64, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldAPIKeyID is only allowed on UpdateOne operations")
 	}
@@ -10549,7 +10549,7 @@ func (m *UsageDailyRollupMutation) UpstreamCredentialID() (r int64, exists bool)
 // OldUpstreamCredentialID returns the old "upstream_credential_id" field's value of the UsageDailyRollup entity.
 // If the UsageDailyRollup object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *UsageDailyRollupMutation) OldUpstreamCredentialID(ctx context.Context) (v *int64, err error) {
+func (m *UsageDailyRollupMutation) OldUpstreamCredentialID(ctx context.Context) (v int64, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldUpstreamCredentialID is only allowed on UpdateOne operations")
 	}
@@ -11764,7 +11764,7 @@ func (m *UsageEventMutation) UserID() (r int64, exists bool) {
 // OldUserID returns the old "user_id" field's value of the UsageEvent entity.
 // If the UsageEvent object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *UsageEventMutation) OldUserID(ctx context.Context) (v *int64, err error) {
+func (m *UsageEventMutation) OldUserID(ctx context.Context) (v int64, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldUserID is only allowed on UpdateOne operations")
 	}
@@ -11813,7 +11813,7 @@ func (m *UsageEventMutation) APIKeyID() (r int64, exists bool) {
 // OldAPIKeyID returns the old "api_key_id" field's value of the UsageEvent entity.
 // If the UsageEvent object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *UsageEventMutation) OldAPIKeyID(ctx context.Context) (v *int64, err error) {
+func (m *UsageEventMutation) OldAPIKeyID(ctx context.Context) (v int64, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldAPIKeyID is only allowed on UpdateOne operations")
 	}
@@ -11862,7 +11862,7 @@ func (m *UsageEventMutation) UpstreamCredentialID() (r int64, exists bool) {
 // OldUpstreamCredentialID returns the old "upstream_credential_id" field's value of the UsageEvent entity.
 // If the UsageEvent object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *UsageEventMutation) OldUpstreamCredentialID(ctx context.Context) (v *int64, err error) {
+func (m *UsageEventMutation) OldUpstreamCredentialID(ctx context.Context) (v int64, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldUpstreamCredentialID is only allowed on UpdateOne operations")
 	}
@@ -11947,7 +11947,7 @@ func (m *UsageEventMutation) LibraryID() (r string, exists bool) {
 // OldLibraryID returns the old "library_id" field's value of the UsageEvent entity.
 // If the UsageEvent object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *UsageEventMutation) OldLibraryID(ctx context.Context) (v *string, err error) {
+func (m *UsageEventMutation) OldLibraryID(ctx context.Context) (v string, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldLibraryID is only allowed on UpdateOne operations")
 	}
@@ -12256,7 +12256,7 @@ func (m *UsageEventMutation) ErrorCode() (r string, exists bool) {
 // OldErrorCode returns the old "error_code" field's value of the UsageEvent entity.
 // If the UsageEvent object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *UsageEventMutation) OldErrorCode(ctx context.Context) (v *string, err error) {
+func (m *UsageEventMutation) OldErrorCode(ctx context.Context) (v string, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldErrorCode is only allowed on UpdateOne operations")
 	}
@@ -13331,7 +13331,7 @@ func (m *UserMutation) PasswordHash() (r string, exists bool) {
 // OldPasswordHash returns the old "password_hash" field's value of the User entity.
 // If the User object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *UserMutation) OldPasswordHash(ctx context.Context) (v *string, err error) {
+func (m *UserMutation) OldPasswordHash(ctx context.Context) (v string, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldPasswordHash is only allowed on UpdateOne operations")
 	}
@@ -13452,7 +13452,7 @@ func (m *UserMutation) DisabledReason() (r user.DisabledReason, exists bool) {
 // OldDisabledReason returns the old "disabled_reason" field's value of the User entity.
 // If the User object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *UserMutation) OldDisabledReason(ctx context.Context) (v *user.DisabledReason, err error) {
+func (m *UserMutation) OldDisabledReason(ctx context.Context) (v user.DisabledReason, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldDisabledReason is only allowed on UpdateOne operations")
 	}
@@ -13501,7 +13501,7 @@ func (m *UserMutation) DisabledProviderConfigID() (r int64, exists bool) {
 // OldDisabledProviderConfigID returns the old "disabled_provider_config_id" field's value of the User entity.
 // If the User object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *UserMutation) OldDisabledProviderConfigID(ctx context.Context) (v *int64, err error) {
+func (m *UserMutation) OldDisabledProviderConfigID(ctx context.Context) (v int64, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldDisabledProviderConfigID is only allowed on UpdateOne operations")
 	}

@@ -100,6 +100,8 @@ var (
 	DefaultRateLimitStrikes int
 	// RateLimitStrikesValidator is a validator for the "rate_limit_strikes" field. It is called by the builders before save.
 	RateLimitStrikesValidator func(int) error
+	// LastErrorMessageValidator is a validator for the "last_error_message" field. It is called by the builders before save.
+	LastErrorMessageValidator func(string) error
 )
 
 // Provider defines the type for the "provider" enum field.

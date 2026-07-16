@@ -101,6 +101,14 @@ func ValidColumn(column string) bool {
 }
 
 var (
+	// UserIDValidator is a validator for the "user_id" field. It is called by the builders before save.
+	UserIDValidator func(int64) error
+	// APIKeyIDValidator is a validator for the "api_key_id" field. It is called by the builders before save.
+	APIKeyIDValidator func(int64) error
+	// UpstreamCredentialIDValidator is a validator for the "upstream_credential_id" field. It is called by the builders before save.
+	UpstreamCredentialIDValidator func(int64) error
+	// LibraryIDValidator is a validator for the "library_id" field. It is called by the builders before save.
+	LibraryIDValidator func(string) error
 	// DefaultRequestBytes holds the default value on creation for the "request_bytes" field.
 	DefaultRequestBytes int64
 	// RequestBytesValidator is a validator for the "request_bytes" field. It is called by the builders before save.
@@ -113,6 +121,8 @@ var (
 	DefaultResponseBytes int64
 	// ResponseBytesValidator is a validator for the "response_bytes" field. It is called by the builders before save.
 	ResponseBytesValidator func(int64) error
+	// ErrorCodeValidator is a validator for the "error_code" field. It is called by the builders before save.
+	ErrorCodeValidator func(string) error
 	// DefaultCreatedAt holds the default value on creation for the "created_at" field.
 	DefaultCreatedAt func() time.Time
 )

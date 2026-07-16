@@ -67,6 +67,12 @@ func ValidColumn(column string) bool {
 }
 
 var (
+	// ActorUserIDValidator is a validator for the "actor_user_id" field. It is called by the builders before save.
+	ActorUserIDValidator func(int64) error
+	// IPAddressValidator is a validator for the "ip_address" field. It is called by the builders before save.
+	IPAddressValidator func(string) error
+	// UserAgentValidator is a validator for the "user_agent" field. It is called by the builders before save.
+	UserAgentValidator func(string) error
 	// DefaultCreatedAt holds the default value on creation for the "created_at" field.
 	DefaultCreatedAt func() time.Time
 )

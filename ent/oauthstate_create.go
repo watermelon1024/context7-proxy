@@ -239,12 +239,32 @@ func (_c *OAuthStateCreate) check() error {
 	if _, ok := _c.mutation.RedirectURI(); !ok {
 		return &ValidationError{Name: "redirect_uri", err: errors.New(`ent: missing required field "OAuthState.redirect_uri"`)}
 	}
+	if v, ok := _c.mutation.ReturnPath(); ok {
+		if err := oauthstate.ReturnPathValidator(v); err != nil {
+			return &ValidationError{Name: "return_path", err: fmt.Errorf(`ent: validator failed for field "OAuthState.return_path": %w`, err)}
+		}
+	}
+	if v, ok := _c.mutation.CodeVerifier(); ok {
+		if err := oauthstate.CodeVerifierValidator(v); err != nil {
+			return &ValidationError{Name: "code_verifier", err: fmt.Errorf(`ent: validator failed for field "OAuthState.code_verifier": %w`, err)}
+		}
+	}
 	if _, ok := _c.mutation.Intent(); !ok {
 		return &ValidationError{Name: "intent", err: errors.New(`ent: missing required field "OAuthState.intent"`)}
 	}
 	if v, ok := _c.mutation.Intent(); ok {
 		if err := oauthstate.IntentValidator(v); err != nil {
 			return &ValidationError{Name: "intent", err: fmt.Errorf(`ent: validator failed for field "OAuthState.intent": %w`, err)}
+		}
+	}
+	if v, ok := _c.mutation.UserID(); ok {
+		if err := oauthstate.UserIDValidator(v); err != nil {
+			return &ValidationError{Name: "user_id", err: fmt.Errorf(`ent: validator failed for field "OAuthState.user_id": %w`, err)}
+		}
+	}
+	if v, ok := _c.mutation.PanelSessionID(); ok {
+		if err := oauthstate.PanelSessionIDValidator(v); err != nil {
+			return &ValidationError{Name: "panel_session_id", err: fmt.Errorf(`ent: validator failed for field "OAuthState.panel_session_id": %w`, err)}
 		}
 	}
 	if _, ok := _c.mutation.ExpiresAt(); !ok {
@@ -306,15 +326,15 @@ func (_c *OAuthStateCreate) createSpec() (*OAuthState, *sqlgraph.CreateSpec) {
 	}
 	if value, ok := _c.mutation.ReturnPath(); ok {
 		_spec.SetField(oauthstate.FieldReturnPath, field.TypeString, value)
-		_node.ReturnPath = &value
+		_node.ReturnPath = value
 	}
 	if value, ok := _c.mutation.CodeVerifier(); ok {
 		_spec.SetField(oauthstate.FieldCodeVerifier, field.TypeString, value)
-		_node.CodeVerifier = &value
+		_node.CodeVerifier = value
 	}
 	if value, ok := _c.mutation.OidcNonceHash(); ok {
 		_spec.SetField(oauthstate.FieldOidcNonceHash, field.TypeBytes, value)
-		_node.OidcNonceHash = &value
+		_node.OidcNonceHash = value
 	}
 	if value, ok := _c.mutation.Intent(); ok {
 		_spec.SetField(oauthstate.FieldIntent, field.TypeEnum, value)
@@ -363,7 +383,7 @@ func (_c *OAuthStateCreate) createSpec() (*OAuthState, *sqlgraph.CreateSpec) {
 		for _, k := range nodes {
 			edge.Target.Nodes = append(edge.Target.Nodes, k)
 		}
-		_node.UserID = &nodes[0]
+		_node.UserID = nodes[0]
 		_spec.Edges = append(_spec.Edges, edge)
 	}
 	if nodes := _c.mutation.PanelSessionIDs(); len(nodes) > 0 {
@@ -380,7 +400,7 @@ func (_c *OAuthStateCreate) createSpec() (*OAuthState, *sqlgraph.CreateSpec) {
 		for _, k := range nodes {
 			edge.Target.Nodes = append(edge.Target.Nodes, k)
 		}
-		_node.PanelSessionID = &nodes[0]
+		_node.PanelSessionID = nodes[0]
 		_spec.Edges = append(_spec.Edges, edge)
 	}
 	return _node, _spec

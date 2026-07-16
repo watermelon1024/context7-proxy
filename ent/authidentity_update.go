@@ -194,6 +194,11 @@ func (_u *AuthIdentityUpdate) check() error {
 			return &ValidationError{Name: "provider", err: fmt.Errorf(`ent: validator failed for field "AuthIdentity.provider": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.EmailAtLogin(); ok {
+		if err := authidentity.EmailAtLoginValidator(v); err != nil {
+			return &ValidationError{Name: "email_at_login", err: fmt.Errorf(`ent: validator failed for field "AuthIdentity.email_at_login": %w`, err)}
+		}
+	}
 	if _u.mutation.UserCleared() && len(_u.mutation.UserIDs()) > 0 {
 		return errors.New(`ent: clearing a required unique edge "AuthIdentity.user"`)
 	}
@@ -489,6 +494,11 @@ func (_u *AuthIdentityUpdateOne) check() error {
 	if v, ok := _u.mutation.Provider(); ok {
 		if err := authidentity.ProviderValidator(v); err != nil {
 			return &ValidationError{Name: "provider", err: fmt.Errorf(`ent: validator failed for field "AuthIdentity.provider": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.EmailAtLogin(); ok {
+		if err := authidentity.EmailAtLoginValidator(v); err != nil {
+			return &ValidationError{Name: "email_at_login", err: fmt.Errorf(`ent: validator failed for field "AuthIdentity.email_at_login": %w`, err)}
 		}
 	}
 	if _u.mutation.UserCleared() && len(_u.mutation.UserIDs()) > 0 {

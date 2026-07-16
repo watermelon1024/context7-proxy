@@ -297,9 +297,29 @@ func (_u *OAuthStateUpdate) check() error {
 			return &ValidationError{Name: "provider", err: fmt.Errorf(`ent: validator failed for field "OAuthState.provider": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.ReturnPath(); ok {
+		if err := oauthstate.ReturnPathValidator(v); err != nil {
+			return &ValidationError{Name: "return_path", err: fmt.Errorf(`ent: validator failed for field "OAuthState.return_path": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.CodeVerifier(); ok {
+		if err := oauthstate.CodeVerifierValidator(v); err != nil {
+			return &ValidationError{Name: "code_verifier", err: fmt.Errorf(`ent: validator failed for field "OAuthState.code_verifier": %w`, err)}
+		}
+	}
 	if v, ok := _u.mutation.Intent(); ok {
 		if err := oauthstate.IntentValidator(v); err != nil {
 			return &ValidationError{Name: "intent", err: fmt.Errorf(`ent: validator failed for field "OAuthState.intent": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.UserID(); ok {
+		if err := oauthstate.UserIDValidator(v); err != nil {
+			return &ValidationError{Name: "user_id", err: fmt.Errorf(`ent: validator failed for field "OAuthState.user_id": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.PanelSessionID(); ok {
+		if err := oauthstate.PanelSessionIDValidator(v); err != nil {
+			return &ValidationError{Name: "panel_session_id", err: fmt.Errorf(`ent: validator failed for field "OAuthState.panel_session_id": %w`, err)}
 		}
 	}
 	if _u.mutation.ProviderConfigCleared() && len(_u.mutation.ProviderConfigIDs()) > 0 {
@@ -748,9 +768,29 @@ func (_u *OAuthStateUpdateOne) check() error {
 			return &ValidationError{Name: "provider", err: fmt.Errorf(`ent: validator failed for field "OAuthState.provider": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.ReturnPath(); ok {
+		if err := oauthstate.ReturnPathValidator(v); err != nil {
+			return &ValidationError{Name: "return_path", err: fmt.Errorf(`ent: validator failed for field "OAuthState.return_path": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.CodeVerifier(); ok {
+		if err := oauthstate.CodeVerifierValidator(v); err != nil {
+			return &ValidationError{Name: "code_verifier", err: fmt.Errorf(`ent: validator failed for field "OAuthState.code_verifier": %w`, err)}
+		}
+	}
 	if v, ok := _u.mutation.Intent(); ok {
 		if err := oauthstate.IntentValidator(v); err != nil {
 			return &ValidationError{Name: "intent", err: fmt.Errorf(`ent: validator failed for field "OAuthState.intent": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.UserID(); ok {
+		if err := oauthstate.UserIDValidator(v); err != nil {
+			return &ValidationError{Name: "user_id", err: fmt.Errorf(`ent: validator failed for field "OAuthState.user_id": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.PanelSessionID(); ok {
+		if err := oauthstate.PanelSessionIDValidator(v); err != nil {
+			return &ValidationError{Name: "panel_session_id", err: fmt.Errorf(`ent: validator failed for field "OAuthState.panel_session_id": %w`, err)}
 		}
 	}
 	if _u.mutation.ProviderConfigCleared() && len(_u.mutation.ProviderConfigIDs()) > 0 {
